@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gốm Chu Đậu — Gốm Chu Đậu truyền thống &amp; vàng kim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #F3EBDA;
+    --cream-deep: #EADFC4;
+    --paper: #FBF7EE;
+    --ink: #2B2318;
+    --ink-soft: #5B5142;
+    --cobalt: #24406B;
+    --cobalt-dark: #16283F;
+    --cobalt-tint: #E6EBF2;
+    --gold: #A9812E;
+    --gold-dark: #7C5E1F;
+    --gold-tint: #F1E7CB;
+    --seal: #9C3327;
+    --line: #DACDA9;
+    --line-strong: #C6B587;
+    --shadow: 0 10px 30px -12px rgba(43,35,24,0.25);
+    --radius: 2px;
+    --font-display: 'Noto Serif', serif;
+    --font-body: 'Be Vietnam Pro', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+  button{ font-family:inherit; cursor:pointer; }
+  .container{ max-width:1240px; margin:0 auto; padding:0 40px; }
+
+  :focus-visible{ outline:2px solid var(--cobalt); outline-offset:3px; }
+
+  /* ---------- Key-fret (hồi văn) motif divider — signature element ---------- */
+  .fret{
+    height:14px;
+    width:100%;
+    background-repeat:repeat-x;
+    background-position:left center;
+    background-size:28px 14px;
+    opacity:0.9;
+  }
+  .fret.blue{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 11 H6 V3 H14 V11 H20 V3 H28' stroke='%2324406B' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  }
+  .fret.gold{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 11 H6 V3 H14 V11 H20 V3 H28' stroke='%23A9812E' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  }
+  .fret.cream{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 11 H6 V3 H14 V11 H20 V3 H28' stroke='%23F3EBDA' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 40px;
+    max-width:1240px; margin:0 auto;
+  }
+  .logo{ display:flex; align-items:center; gap:12px; }
+  .logo .mark{ width:38px; height:38px; flex-shrink:0; }
+  .logo .word{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:20px;
+    letter-spacing:0.02em;
+    color:var(--cobalt-dark);
+    line-height:1.1;
+  }
+  .logo .word small{
+    display:block;
+    font-family:var(--font-body);
+    font-size:10.5px;
+    letter-spacing:0.18em;
+    font-weight:600;
+    color:var(--gold-dark);
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+  nav.main{ display:flex; align-items:center; gap:34px; }
+  nav.main .navlink{
+    font-size:14px; font-weight:500; color:var(--ink-soft);
+    padding:6px 0; position:relative; letter-spacing:0.01em;
+  }
+  nav.main .navlink:hover, nav.main .navlink.active{ color:var(--cobalt); }
+  nav.main .navlink.active::after{
+    content:""; position:absolute; left:0; right:0; bottom:-3px; height:2px; background:var(--gold);
+  }
+  .navgroup{ position:relative; }
+  .navgroup .dropdown{
+    position:absolute; top:calc(100% + 16px); left:50%; transform:translateX(-50%);
+    background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow);
+    min-width:210px; padding:8px; opacity:0; visibility:hidden; transition:all .15s ease;
+  }
+  .navgroup:hover .dropdown{ opacity:1; visibility:visible; top:calc(100% + 8px); }
+  .navgroup .dropdown a{
+    display:block; padding:9px 14px; font-size:13.5px; color:var(--ink-soft);
+  }
+  .navgroup .dropdown a:hover{ background:var(--cream); color:var(--cobalt); }
+  .header-cta{
+    font-size:13px; font-weight:600; letter-spacing:0.03em;
+    padding:10px 18px; border:1px solid var(--cobalt-dark); color:var(--cobalt-dark);
+    background:transparent;
+  }
+  .header-cta:hover{ background:var(--cobalt-dark); color:var(--paper); }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 26px; font-size:14px; font-weight:600; letter-spacing:0.02em;
+    border:1px solid transparent; transition:all .15s ease; white-space:nowrap;
+  }
+  .btn-primary{ background:var(--cobalt-dark); color:var(--paper); }
+  .btn-primary:hover{ background:var(--cobalt); }
+  .btn-outline{ border-color:var(--ink); color:var(--ink); background:transparent; }
+  .btn-outline:hover{ background:var(--ink); color:var(--cream); }
+  .btn-gold{ background:var(--gold); color:var(--paper); }
+  .btn-gold:hover{ background:var(--gold-dark); }
+  .btn-sm{ padding:9px 16px; font-size:12.5px; }
+
+  /* ---------- Hero ---------- */
+  .hero{ position:relative; overflow:hidden; background:var(--cream); }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center;
+    padding:88px 0 70px;
+  }
+  .eyebrow{
+    font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--gold-dark); font-weight:600; margin:0 0 22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--gold-dark); display:inline-block; }
+  .hero h1{
+    font-family:var(--font-display); font-weight:600; font-size:56px; line-height:1.08;
+    margin:0 0 26px; color:var(--ink); letter-spacing:-0.01em;
+  }
+  .hero h1 em{ font-style:italic; color:var(--cobalt); }
+  .hero p.lead{ font-size:16.5px; color:var(--ink-soft); max-width:480px; margin:0 0 36px; }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+  .hero-stats{ display:flex; gap:38px; margin-top:56px; }
+  .hero-stats .stat b{
+    display:block; font-family:var(--font-display); font-size:30px; color:var(--cobalt-dark); font-weight:700;
+  }
+  .hero-stats .stat span{ font-size:12px; color:var(--ink-soft); letter-spacing:0.02em; }
+  .hero-art{ position:relative; display:flex; align-items:center; justify-content:center; }
+  .hero-art .ring{
+    position:absolute; width:420px; height:420px; border:1px solid var(--line-strong); border-radius:50%;
+  }
+  .hero-art .ring.r2{ width:340px; height:340px; }
+  .hero-art svg{ position:relative; z-index:2; width:280px; height:auto; }
+  .hero-art .seal{
+    position:absolute; bottom:18px; right:calc(50% - 200px); width:52px; height:52px;
+    background:var(--seal); color:var(--paper); display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-size:11px; font-weight:600; text-align:center; line-height:1.2;
+    box-shadow:var(--shadow); z-index:3;
+  }
+
+  /* ---------- Section shells ---------- */
+  section{ padding:86px 0; }
+  .section-head{ display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:44px; gap:24px; flex-wrap:wrap; }
+  .section-head h2{
+    font-family:var(--font-display); font-size:34px; font-weight:600; margin:0; color:var(--ink);
+  }
+  .section-head p{ margin:10px 0 0; color:var(--ink-soft); font-size:14.5px; max-width:460px; }
+  .see-all{ font-size:13.5px; font-weight:600; color:var(--cobalt); border-bottom:1px solid var(--cobalt); padding-bottom:2px; white-space:nowrap; }
+
+  /* ---------- Category cards ---------- */
+  .cat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+  .cat-card{
+    background:var(--paper); border:1px solid var(--line); padding:30px 26px 26px;
+    position:relative; transition:transform .18s ease, box-shadow .18s ease;
+    display:flex; flex-direction:column; min-height:250px;
+  }
+  .cat-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow); }
+  .cat-card .num{ font-family:var(--font-mono); font-size:11.5px; color:var(--line-strong); font-weight:600; }
+  .cat-card .icon{
+    width:72px; height:72px; margin:18px 0 20px; border-radius:50%;
+    background:radial-gradient(circle at 50% 42%, #ffffff 0%, var(--cream) 75%, var(--cream-deep) 100%);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cat-card.gold .icon{ background:radial-gradient(circle at 50% 42%, #fffdf6 0%, var(--gold-tint) 78%, #ecdca3 100%); }
+  .cat-card .icon svg{ width:70%; height:70%; filter:drop-shadow(0 4px 8px rgba(43,35,24,0.12)); }
+  .cat-card h3{ font-family:var(--font-display); font-size:19px; margin:0 0 8px; font-weight:600; }
+  .cat-card p{ font-size:13px; color:var(--ink-soft); margin:0 0 18px; flex-grow:1; }
+  .cat-card .go{ font-size:12.5px; font-weight:700; letter-spacing:0.03em; color:var(--cobalt); }
+  .cat-card.gold .go{ color:var(--gold-dark); }
+
+  /* ---------- Product grid & cards ---------- */
+  .toolbar{
+    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+    padding-bottom:24px; margin-bottom:30px; border-bottom:1px solid var(--line);
+  }
+  .filter-tabs{ display:flex; gap:8px; flex-wrap:wrap; }
+  .filter-tabs button{
+    background:transparent; border:1px solid var(--line-strong); color:var(--ink-soft);
+    padding:9px 16px; font-size:13px; font-weight:500;
+  }
+  .filter-tabs button:hover{ border-color:var(--cobalt); color:var(--cobalt); }
+  .filter-tabs button.active{ background:var(--cobalt-dark); border-color:var(--cobalt-dark); color:var(--paper); }
+  .toolbar-right{ display:flex; align-items:center; gap:12px; }
+  .search-box{
+    display:flex; align-items:center; border:1px solid var(--line-strong); background:var(--paper);
+    padding:0 12px; min-width:230px;
+  }
+  .search-box input{
+    border:none; background:transparent; padding:10px 8px; font-size:13.5px; width:100%; font-family:inherit; color:var(--ink);
+  }
+  .search-box input:focus{ outline:none; }
+  select.sort{
+    border:1px solid var(--line-strong); background:var(--paper); padding:10px 12px; font-size:13px; color:var(--ink-soft);
+    font-family:inherit;
+  }
+  .subfilter{ display:flex; gap:10px; margin-bottom:26px; flex-wrap:wrap; }
+  .subfilter button{
+    background:var(--cream-deep); border:1px solid transparent; color:var(--ink-soft);
+    padding:6px 14px; font-size:12.5px; font-weight:600;
+  }
+  .subfilter button.active{ background:var(--gold-tint); color:var(--gold-dark); border-color:var(--gold); }
+  .result-count{ font-size:12.5px; color:var(--ink-soft); margin-bottom:20px; font-family:var(--font-mono); }
+
+  .grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:26px 22px; }
+  .card{
+    background:var(--paper); border:1px solid var(--line); display:flex; flex-direction:column;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); border-color:var(--line-strong); }
+  .card .thumb{
+    aspect-ratio:1/1; background:radial-gradient(circle at 50% 42%, #ffffff 0%, var(--cream) 72%, var(--cream-deep) 100%);
+    display:flex; align-items:center; justify-content:center;
+    border-bottom:1px solid var(--line); position:relative; overflow:hidden;
+  }
+  .card .thumb::before{
+    content:""; position:absolute; inset:0; opacity:0.5; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ccircle cx='70' cy='70' r='68' fill='none' stroke='%23DACDA9' stroke-width='1'/%3E%3C/svg%3E");
+    background-position:center; background-repeat:no-repeat; background-size:78% 78%;
+  }
+  .card.gold-line .thumb{ background:radial-gradient(circle at 50% 42%, #fffdf6 0%, var(--gold-tint) 78%, #ecdca3 100%); }
+  .card .thumb svg{ width:60%; height:60%; position:relative; z-index:1; filter:drop-shadow(0 6px 10px rgba(43,35,24,0.14)); }
+  .card .badge{
+    position:absolute; top:10px; left:10px; font-family:var(--font-mono); font-size:10px; font-weight:600;
+    letter-spacing:0.04em; padding:4px 8px; text-transform:uppercase;
+  }
+  .badge.moc{ background:var(--cobalt-tint); color:var(--cobalt-dark); }
+  .badge.vangkim{ background:var(--gold-tint); color:var(--gold-dark); }
+  .badge.chanke{ background:var(--cream-deep); color:var(--ink-soft); }
+  .card .info{ padding:16px 16px 18px; display:flex; flex-direction:column; gap:6px; flex-grow:1; }
+  .card .cat-tag{ font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.05em; font-weight:600; }
+  .card h4{ font-family:var(--font-display); font-size:15.5px; font-weight:600; margin:0; line-height:1.3; }
+  .card .size{ font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft); }
+  .card .price-row{ margin-top:auto; padding-top:10px; display:flex; align-items:baseline; justify-content:space-between; }
+  .card .price{ font-family:var(--font-mono); font-weight:600; font-size:15px; color:var(--cobalt-dark); }
+  .card.gold-line .price{ color:var(--gold-dark); }
+  .card .price small{ font-size:10.5px; color:var(--ink-soft); font-weight:400; margin-left:2px; }
+  .card .arrow{ font-size:16px; color:var(--line-strong); transition:transform .15s ease, color .15s ease; }
+  .card:hover .arrow{ transform:translateX(3px); color:var(--cobalt); }
+
+  .empty-state{ text-align:center; padding:80px 20px; color:var(--ink-soft); }
+  .empty-state h3{ font-family:var(--font-display); font-size:22px; color:var(--ink); margin-bottom:10px; }
+
+  /* ---------- Story section ---------- */
+  .story{ background:var(--cobalt-dark); color:var(--cream); }
+  .story .container{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center; }
+  .story .eyebrow{ color:var(--gold); }
+  .story .eyebrow::before{ background:var(--gold); }
+  .story h2{ font-family:var(--font-display); font-size:32px; font-weight:600; margin:0 0 22px; line-height:1.25; }
+  .story p{ color:#C9D2DE; font-size:14.5px; margin:0 0 16px; }
+  .story .quote{
+    border-left:2px solid var(--gold); padding-left:22px; margin:32px 0 0;
+    font-family:var(--font-display); font-style:italic; font-size:17px; color:var(--paper);
+  }
+  .story-figures{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:rgba(255,255,255,0.14); }
+  .story-figures .fig{ background:var(--cobalt-dark); padding:32px 28px; }
+  .story-figures .fig b{ display:block; font-family:var(--font-display); font-size:38px; color:var(--gold); }
+  .story-figures .fig span{ font-size:12.5px; color:#AAB8C9; letter-spacing:0.02em; }
+
+  /* ---------- Footer ---------- */
+  footer.site{ background:var(--ink); color:#D9D0BE; padding:64px 0 0; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; }
+  .footer-grid h5{ font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#8F866F; margin:0 0 18px; font-weight:600; }
+  .footer-grid .flogo{ font-family:var(--font-display); font-size:20px; color:var(--paper); margin-bottom:14px; font-weight:600; }
+  .footer-grid p{ font-size:13.5px; color:#B4AC96; max-width:280px; }
+  .footer-grid a{ display:block; font-size:13.5px; color:#D9D0BE; padding:5px 0; }
+  .footer-grid a:hover{ color:var(--gold); }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1); padding:22px 0; display:flex; justify-content:space-between;
+    font-size:12px; color:#8F866F; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- Breadcrumb ---------- */
+  .breadcrumb{ font-size:12.5px; color:var(--ink-soft); padding:22px 0 0; display:flex; gap:8px; flex-wrap:wrap; }
+  .breadcrumb a:hover{ color:var(--cobalt); }
+  .breadcrumb .sep{ color:var(--line-strong); }
+  .breadcrumb .current{ color:var(--ink); font-weight:600; }
+
+  /* ---------- Product detail ---------- */
+  .detail-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; padding:36px 0 30px; align-items:flex-start; }
+  .detail-image{
+    background:radial-gradient(circle at 50% 40%, #ffffff 0%, var(--cream) 70%, var(--cream-deep) 100%);
+    border:1px solid var(--line); aspect-ratio:1/1;
+    display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+  }
+  .detail-image.gold{ background:radial-gradient(circle at 50% 40%, #fffdf6 0%, var(--gold-tint) 76%, #ecdca3 100%); }
+  .detail-image svg{ width:54%; height:54%; filter:drop-shadow(0 10px 18px rgba(43,35,24,0.16)); }
+  .detail-image .badge{ position:absolute; top:16px; left:16px; }
+  .detail-info .cat-tag{ font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--cobalt); font-weight:700; }
+  .detail-info h1{ font-family:var(--font-display); font-size:32px; margin:12px 0 6px; font-weight:600; line-height:1.2; }
+  .detail-info .sku{ font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); margin-bottom:22px; }
+  .detail-price{ font-family:var(--font-mono); font-size:30px; font-weight:700; color:var(--cobalt-dark); margin:18px 0 4px; }
+  .detail-price.gold{ color:var(--gold-dark); }
+  .detail-note{ font-size:12.5px; color:var(--ink-soft); margin-bottom:26px; }
+  .spec-table{ width:100%; border-collapse:collapse; margin:22px 0 28px; }
+  .spec-table tr{ border-bottom:1px solid var(--line); }
+  .spec-table td{ padding:12px 0; font-size:13.5px; }
+  .spec-table td:first-child{ color:var(--ink-soft); width:170px; }
+  .spec-table td:last-child{ font-weight:600; font-family:var(--font-mono); }
+  .tier-table{ width:100%; border-collapse:collapse; margin:8px 0 24px; }
+  .tier-table th, .tier-table td{ border:1px solid var(--line); padding:12px 14px; text-align:left; font-size:13.5px; }
+  .tier-table th{ background:var(--cream-deep); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.03em; color:var(--ink-soft); }
+  .tier-table td{ font-family:var(--font-mono); font-weight:600; }
+  .detail-actions{ display:flex; gap:14px; margin-top:8px; flex-wrap:wrap; }
+  .ghichu-box{ background:var(--cream-deep); padding:16px 20px; font-size:13px; color:var(--ink-soft); margin-top:6px; border-left:3px solid var(--gold); }
+  .ghichu-box b{ color:var(--ink); }
+
+  .related{ padding:70px 0 90px; }
+  .related h3{ font-family:var(--font-display); font-size:24px; margin:0 0 28px; }
+
+  /* ---------- Misc ---------- */
+  .divider-sm{ height:1px; background:var(--line); margin:70px 0 0; }
+  .page-title-block{ padding:54px 0 34px; text-align:left; }
+  .page-title-block h1{ font-family:var(--font-display); font-size:40px; margin:0 0 10px; font-weight:600; }
+  .page-title-block p{ color:var(--ink-soft); font-size:14.5px; max-width:560px; }
+
+  @media (max-width: 1080px){
+    .container{ padding:0 24px; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; padding-bottom:20px; }
+    .cat-grid{ grid-template-columns:repeat(2,1fr); }
+    .grid{ grid-template-columns:repeat(2,1fr); }
+    .story .container{ grid-template-columns:1fr; gap:36px; }
+    .detail-grid{ grid-template-columns:1fr; gap:34px; }
+    nav.main{ display:none; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+const PRODUCTS = [{"id": "binh_moc-1", "slug": "phu-quy-h85-1", "name": "Phú Quý H85", "size": "Ø55 x H85", "unit": "chiếc", "price": 9100000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-2", "slug": "phu-quy-h75-2", "name": "Phú Quý H75", "size": "Ø45 x H75", "unit": "chiếc", "price": 6500000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-3", "slug": "phu-quy-h65-3", "name": "Phú Quý H65", "size": "Ø40 x H65", "unit": "chiếc", "price": 3300000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-4", "slug": "phu-quy-h50-dap-noi-4", "name": "Phú quý H50 đắp nổi", "size": "Ø32 x H50", "unit": "chiếc", "price": 3500000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-5", "slug": "phu-quy-h50-5", "name": "Phú quý H50", "size": "Ø32 x H50", "unit": "chiếc", "price": 1900000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-6", "slug": "phu-quy-h45-6", "name": "Phú Quý H45", "size": "Ø31 x H45", "unit": "chiếc", "price": 1400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-7", "slug": "phu-quy-h35-7", "name": "Phú quý H35", "size": "Ø22 x H35", "unit": "chiếc", "price": 700000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-8", "slug": "phu-quy-h32-8", "name": "Phú quý H32", "size": "Ø21 x H32", "unit": "chiếc", "price": 600000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-9", "slug": "phu-quy-h30-9", "name": "Phú quý H30", "size": "Ø20 x H30", "unit": "chiếc", "price": 520000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-10", "slug": "hoa-lam-h60-10", "name": "Hoa lam H60", "size": "Ø42 x H60", "unit": "chiếc", "price": 3500000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-11", "slug": "hoa-lam-h45-11", "name": "Hoa lam H45", "size": "Ø33 x H45", "unit": "chiếc", "price": 1800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-12", "slug": "hoa-lam-h37-12", "name": "Hoa lam H37", "size": "Ø26 x H37", "unit": "chiếc", "price": 1100000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-13", "slug": "hoa-lam-h29-13", "name": "Hoa lam H29", "size": "Ø21 x H29", "unit": "chiếc", "price": 540000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-14", "slug": "hoa-lam-h24-14", "name": "Hoa lam H24", "size": "Ø17 x H24", "unit": "chiếc", "price": 450000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-15", "slug": "ty-ba-h75-15", "name": "Tỳ bà H75", "size": "Ø37 x H75", "unit": "chiếc", "price": 3500000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-16", "slug": "ty-ba-h57-16", "name": "Tỳ bà H57", "size": "Ø30 x H57", "unit": "chiếc", "price": 1600000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-17", "slug": "ty-ba-h43-17", "name": "Tỳ bà H43", "size": "Ø24 x H43", "unit": "chiếc", "price": 1000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-18", "slug": "ty-ba-h33-18", "name": "Tỳ bà H33", "size": "Ø18 x H33", "unit": "chiếc", "price": 540000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-19", "slug": "ty-ba-h28-19", "name": "Tỳ bà H28", "size": "Ø15 x H28", "unit": "chiếc", "price": 450000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-20", "slug": "hut-loc-h45-dap-noi-20", "name": "Hút lộc H45 đắp nổi", "size": "Ø41 x H45", "unit": "chiếc", "price": 6000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-21", "slug": "hut-loc-h40-dap-noi-21", "name": "Hút lộc H40 đắp nổi", "size": "Ø38 x H40", "unit": "chiếc", "price": 4650000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-22", "slug": "hut-loc-h35-dap-noi-22", "name": "Hút lộc H35 đắp nổi", "size": "Ø31 x H35", "unit": "chiếc", "price": 3700000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-23", "slug": "hut-loc-h30-dap-noi-23", "name": "Hút lộc H30 đắp nổi", "size": "Ø25 x H30", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-24", "slug": "hut-loc-h45-24", "name": "Hút lộc H45", "size": "Ø41 x H45", "unit": "chiếc", "price": 4100000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-25", "slug": "hut-loc-h40-25", "name": "Hút lộc H40", "size": "Ø38 x H40", "unit": "chiếc", "price": 3250000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-26", "slug": "hut-loc-h35-26", "name": "Hút lộc H35", "size": "Ø31 x H35", "unit": "chiếc", "price": 1950000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-27", "slug": "hut-loc-h30-27", "name": "Hút lộc H30", "size": "Ø25 x H30", "unit": "chiếc", "price": 1100000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-28", "slug": "hut-loc-h25-28", "name": "Hút lộc H25", "size": "Ø22 x H25", "unit": "chiếc", "price": 520000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-29", "slug": "hut-loc-h23-29", "name": "Hút lộc H23", "size": "Ø21 x H23", "unit": "chiếc", "price": 450000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-30", "slug": "hut-loc-h19-30", "name": "Hút lộc H19", "size": "Ø17 x H19", "unit": "Chiếc", "price": 320000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-31", "slug": "binh-thien-nga-31", "name": "Bình thiên nga", "size": "Ø24 x H33", "unit": "chiếc", "price": 1100000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-32", "slug": "binh-phuong-hoang-h21-32", "name": "Bình Phượng hoàng H21", "size": "Ø19 x H21", "unit": "chiếc", "price": 520000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-33", "slug": "binh-phuong-hoang-h28-33", "name": "Bình Phượng hoàng H28", "size": "Ø23 x H20", "unit": "chiếc", "price": 650000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-34", "slug": "qua-trung-tai-loc-h45-34", "name": "Quả trứng tài lộc H45", "size": "Ø38 x H45", "unit": "chiếc", "price": 1800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-35", "slug": "qua-trung-tai-loc-h38-35", "name": "Quả trứng tài lộc H38", "size": "Ø30 x H38", "unit": "chiếc", "price": 1200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-36", "slug": "qua-trung-tai-loc-h30-36", "name": "Quả trứng tài lộc H30", "size": "Ø24 x H30", "unit": "chiếc", "price": 800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-37", "slug": "qua-trung-tai-loc-h25-37", "name": "Quả trứng tài lộc H25", "size": "Ø20 x H25", "unit": "chiếc", "price": 520000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-38", "slug": "qua-trung-tai-loc-h15-38", "name": "Quả trứng tài lộc H15", "size": "Ø14 x H15", "unit": "chiếc", "price": 320000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-39", "slug": "binh-tran-bao-h20-39", "name": "Bình Trấn Bảo H20", "size": "Ø21 x H20", "unit": "chiếc", "price": 540000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-40", "slug": "binh-tran-bao-h27-40", "name": "Bình Trấn Bảo H27", "size": "Ø27 x H27", "unit": "chiếc", "price": 1100000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-41", "slug": "bao-binh-tich-loc-h52-41", "name": "Bảo Bình Tích Lộc H52", "size": "Ø30 x H52", "unit": "chiếc", "price": 1900000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-42", "slug": "bao-binh-h80-42", "name": "Bảo Bình H80", "size": "Ø43 x H80", "unit": "chiếc", "price": 6500000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-43", "slug": "binh-bao-chau-h28-43", "name": "Bình bảo châu H28", "size": "Ø21 x H28", "unit": "chiếc", "price": 520000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-44", "slug": "binh-truong-thinh-h28-44", "name": "Bình Trường Thịnh H28", "size": "Ø27 x H28", "unit": "chiếc", "price": 920000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-45", "slug": "binh-thien-phuc-h34-45", "name": "Bình thiên phúc H34", "size": "Ø20 x H34", "unit": "chiếc", "price": 860000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-46", "slug": "binh-hoa-nhu-y-h35-46", "name": "Bình hoa như ý H35", "size": "Ø17 x H35", "unit": "chiếc", "price": 430000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-47", "slug": "binh-cat-tuong-h21-47", "name": "Bình cát tường H21", "size": "Ø20 x H21", "unit": "chiếc", "price": 430000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-48", "slug": "binh-bao-ngoc-h25-48", "name": "Bình bảo ngọc H25", "size": "Ø20 x H25", "unit": "chiếc", "price": 430000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-49", "slug": "chuong-h21-49", "name": "Chuông H21", "size": "Ø16 x H21", "unit": "chiếc", "price": 320000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-50", "slug": "chuong-h25-50", "name": "Chuông H25", "size": "Ø17 x H25", "unit": "chiếc", "price": 430000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-51", "slug": "chuong-h28-51", "name": "Chuông H28", "size": "Ø19 x H28", "unit": "chiếc", "price": 540000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-52", "slug": "chuong-h33-52", "name": "Chuông H33", "size": "Ø21 x H33", "unit": "chiếc", "price": 600000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-53", "slug": "chuong-h40-53", "name": "Chuông H40", "size": "Ø25 x H40", "unit": "chiếc", "price": 800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-54", "slug": "binh-minh-chau-sen-h27-54", "name": "Bình minh châu sen H27", "size": "Ø18 x H27", "unit": "chiếc", "price": 430000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-55", "slug": "binh-phi-yen-h35-55", "name": "Bình phi yến H35", "size": "Ø16 x H35", "unit": "chiếc", "price": 430000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-56", "slug": "binh-thien-huong-h28-56", "name": "Bình thiên hương H28", "size": "Ø19 x H28", "unit": "chiếc", "price": 430000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-57", "slug": "binh-hoa-mai-h27-57", "name": "Bình hoa mai H27", "size": "Ø20 x H27", "unit": "chiếc", "price": 430000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-58", "slug": "binh-hoa-truc-diem-58", "name": "Bình hoa trúc diễm", "size": "Ø15 x H27", "unit": "chiếc", "price": 430000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-59", "slug": "binh-hoa-thien-kim-59", "name": "Bình hoa thiên kim", "size": "Ø16.5 x H28", "unit": "chiếc", "price": 430000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-60", "slug": "binh-hoa-mau-don-h27-60", "name": "Bình hoa mẫu đơn H27", "size": "Ø20 x H27", "unit": "chiếc", "price": 520000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-61", "slug": "dia-gom-phi-23-ke-61", "name": "Đĩa gốm phi 23 + kệ", "size": "Ø23", "unit": "chiếc", "price": 520000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-62", "slug": "dia-gom-phi-26-ke-62", "name": "Đĩa gốm phi 26 + kệ", "size": "Ø26", "unit": "chiếc", "price": 650000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-63", "slug": "dia-gom-phi-30-ke-63", "name": "Đĩa gốm phi 30 + kệ", "size": "Ø30", "unit": "chiếc", "price": 1100000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-64", "slug": "dia-gom-phi-35-ke-64", "name": "Đĩa gốm phi 35 + kệ", "size": "Ø35", "unit": "chiếc", "price": 1600000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-65", "slug": "dia-gom-phi-f60-65", "name": "Đĩa gốm phi F60", "size": "Ø60", "unit": "chiếc", "price": 4000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-66", "slug": "bo-tranh-tu-quy-40x80-da-bao-gom-khung-66", "name": "Bộ tranh tứ quý 40x80 (đã bao gồm khung)", "size": "H80", "unit": "Bộ", "price": 6700000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-67", "slug": "tranh-mau-40x80-da-bao-gom-khung-67", "name": "Tranh màu 40x80 (đã bao gồm khung)", "size": "H80", "unit": "Bộ", "price": 17300000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-68", "slug": "bat-tha-hoa-68", "name": "Bát thả hoa", "size": "Ø25 x H7", "unit": "chiếc", "price": 380000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-69", "slug": "ong-dung-but-69", "name": "Ống đựng bút", "size": "Ø8 x H10", "unit": "chiếc", "price": 130000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-70", "slug": "trong-dong-f12-70", "name": "Trống đồng F12", "size": "Ø12 x H10", "unit": "chiếc", "price": 350000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-71", "slug": "trong-dong-f16-71", "name": "Trống đồng F16", "size": "Ø16 x H13", "unit": "chiếc", "price": 650000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-72", "slug": "gat-tan-s2-72", "name": "Gạt tàn S2", "size": "Ø14 x H4", "unit": "chiếc", "price": 270000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-73", "slug": "gat-tan-s1-73", "name": "Gạt tàn S1", "size": "Ø20 x H5", "unit": "chiếc", "price": 320000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-74", "slug": "coc-dia-74", "name": "Cốc + đĩa", "size": "Ø7 x H8.5", "unit": "Chiếc", "price": 70000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-75", "slug": "binh-hoa-tulip-75", "name": "Bình hoa tulip", "size": "Ø18 x H28", "unit": "chiếc", "price": 430000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-76", "slug": "binh-van-phuc-h28-76", "name": "Bình vạn phúc H28", "size": "Ø23 x H28", "unit": "chiếc", "price": 920000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-77", "slug": "binh-truong-an-h29-77", "name": "Bình trường an H29", "size": "Ø25 x H29", "unit": "Chiếc", "price": 1100000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-78", "slug": "cup-h38-78", "name": "Cúp H38", "size": "Ø26 x H38", "unit": "Chiếc", "price": 1100000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-79", "slug": "cup-h30-79", "name": "Cúp H30", "size": "Ø24 x H30", "unit": "chiếc", "price": 540000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-80", "slug": "mai-binh-h60-80", "name": "Mai bình H60", "size": "Ø28 x H60", "unit": "Chiếc", "price": 2300000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-81", "slug": "mai-binh-h45-81", "name": "Mai bình H45", "size": "Ø22 x H45", "unit": "Chiếc", "price": 1100000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-82", "slug": "binh-mai-h43-82", "name": "Bình mai H43", "size": "Ø25 x H38", "unit": "Chiếc", "price": 1800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-83", "slug": "binh-mai-h38-83", "name": "Bình mai H38", "size": "Ø28 x H43", "unit": "Chiếc", "price": 1100000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-84", "slug": "binh-mai-h35-dap-noi-84", "name": "Bình mai H35 Đắp nổi", "size": "Ø23 x H35", "unit": "chiếc", "price": 2700000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-85", "slug": "binh-thong-f60-85", "name": "Bình thống F60", "size": "Ø60 x H56", "unit": "chiếc", "price": 13000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-86", "slug": "binh-thong-f50-86", "name": "Bình thống F50", "size": "Ø50 x H45", "unit": "chiếc", "price": 8600000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-87", "slug": "binh-thong-f40-87", "name": "Bình thống F40", "size": "Ø40 x H32", "unit": "chiếc", "price": 5500000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-88", "slug": "binh-dai-phuc-h65-88", "name": "Bình đại phúc H65", "size": "Ø40 x H65", "unit": "chiếc", "price": 3300000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-89", "slug": "binh-ho-lo-h60-89", "name": "Bình hồ lô H60", "size": "", "unit": "chiếc", "price": 5400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-90", "slug": "luc-binh-ly-ngu-h38-90", "name": "Lục bình lý ngư H38", "size": "Ø20 x H38", "unit": "chiếc", "price": 800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-91", "slug": "binh-binh-an-h38-91", "name": "Bình bình an H38", "size": "Ø20 x H38", "unit": "chiếc", "price": 800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-92", "slug": "truong-phuc-h27-92", "name": "Trường phúc H27", "size": "Ø23 x H27", "unit": "chiếc", "price": 520000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-93", "slug": "binh-lao-vong-h28-93", "name": "Bình lão vọng H28", "size": "Ø19 x H28", "unit": "Chiếc", "price": 430000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-94", "slug": "binh-hoa-sen-h28-94", "name": "Bình hoa sen H28", "size": "Ø18 x H30", "unit": "chiếc", "price": 520000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-95", "slug": "tuong-ca-chep-95", "name": "Tượng cá chép", "size": "40 x 18 x H35", "unit": "Chiếc", "price": 1300000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-96", "slug": "binh-voi-h44-quai-tron-96", "name": "Bình vôi H44 quai trơn", "size": "Ø35 x H44", "unit": "chiếc", "price": 6000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-97", "slug": "hu-tra-s1-200g-97", "name": "Hũ trà S1 200g", "size": "", "unit": "Chiếc", "price": 540000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-98", "slug": "hu-tra-s2-nap-dong-100g-98", "name": "Hũ trà S2 nắp đồng 100g", "size": "", "unit": "Chiếc", "price": 360000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-99", "slug": "hu-tra-s2-nap-gom-100g-99", "name": "Hũ trà S2 nắp gốm 100g", "size": "", "unit": "Chiếc", "price": 490000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-100", "slug": "luc-binh-h215-va-ky-h21-100", "name": "Lục bình H215 và Kỷ H21", "size": "Ø58 x H236", "unit": "đôi", "price": 216000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-101", "slug": "loc-binh-h190-va-ky-h20-101", "name": "Lộc bình H190 và Kỷ H20", "size": "Ø55 x H210", "unit": "đôi", "price": 86400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-102", "slug": "loc-binh-h160-va-ky-h15-102", "name": "Lộc bình H160 và Kỷ H15", "size": "Ø46 x H175", "unit": "đôi", "price": 43200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-103", "slug": "loc-binh-h150-va-ky-h15-103", "name": "Lộc bình H150 và Kỷ H15", "size": "Ø44 x H165", "unit": "đôi", "price": 38900000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-104", "slug": "loc-binh-h140-va-ky-h14-104", "name": "Lộc bình H140 và Kỷ H14", "size": "Ø40 x H154", "unit": "đôi", "price": 32400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-105", "slug": "loc-binh-h130-va-ky-h14-105", "name": "Lộc bình H130 và Kỷ H14", "size": "Ø39 x H144", "unit": "đôi", "price": 30200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_moc-106", "slug": "loc-binh-h120-va-ky-h12-106", "name": "Lộc bình H120 và Kỷ H12", "size": "Ø38 x H132", "unit": "đôi", "price": 23800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "moc", "subLabel": "Gốm mộc"}, {"id": "binh_vangkim-1", "slug": "phu-quy-h85-1", "name": "Phú quý H85", "size": "Ø55 x H85", "unit": "chiếc", "price": 48500000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-2", "slug": "phu-quy-h75-2", "name": "Phú quý H75", "size": "Ø45 x H75", "unit": "chiếc", "price": 30500000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-3", "slug": "phu-quy-h65-3", "name": "Phú quý H65", "size": "Ø40 x H65", "unit": "chiếc", "price": 18200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-4", "slug": "phu-quy-h50-4", "name": "Phú quý H50", "size": "Ø32 x H50", "unit": "chiếc", "price": 9700000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-5", "slug": "phu-quy-h50-dap-noi-5", "name": "Phú quý H50 đắp nổi", "size": "Ø32 x H50", "unit": "chiếc", "price": 19300000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-6", "slug": "phu-quy-h45-6", "name": "Phú quý H45", "size": "Ø31 x H45", "unit": "chiếc", "price": 7700000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-7", "slug": "phu-quy-h35-7", "name": "Phú quý H35", "size": "Ø22 x H35", "unit": "chiếc", "price": 3800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-8", "slug": "phu-quy-h32-8", "name": "Phú quý H32", "size": "Ø21 x H32", "unit": "chiếc", "price": 3400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-9", "slug": "phu-quy-h30-9", "name": "Phú quý H30", "size": "Ø20 x H30", "unit": "chiếc", "price": 2900000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-10", "slug": "hoa-lam-h60-10", "name": "Hoa lam H60", "size": "Ø42 x H60", "unit": "chiếc", "price": 17000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-11", "slug": "hoa-lam-h45-11", "name": "Hoa lam H45", "size": "Ø33 x H45", "unit": "chiếc", "price": 9200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-12", "slug": "hoa-lam-h37-12", "name": "Hoa lam H37", "size": "Ø26 x H37", "unit": "chiếc", "price": 4800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-13", "slug": "hoa-lam-h29-13", "name": "Hoa lam H29", "size": "Ø21 x H29", "unit": "chiếc", "price": 2600000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-14", "slug": "hoa-lam-h24-14", "name": "Hoa lam H24", "size": "Ø17 x H24", "unit": "chiếc", "price": 2200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-15", "slug": "ty-ba-h75-15", "name": "Tỳ bà H75", "size": "Ø37 x H75", "unit": "chiếc", "price": 17000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-16", "slug": "ty-ba-h57-16", "name": "Tỳ bà H57", "size": "Ø30 x H57", "unit": "chiếc", "price": 8500000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-17", "slug": "ty-ba-h43-17", "name": "Tỳ bà H43", "size": "Ø24 x H43", "unit": "chiếc", "price": 4800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-18", "slug": "ty-ba-h33-18", "name": "Tỳ bà H33", "size": "Ø18 x H33", "unit": "chiếc", "price": 2600000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-19", "slug": "ty-ba-h28-19", "name": "Tỳ bà H28", "size": "Ø15 x H28", "unit": "chiếc", "price": 2200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-20", "slug": "hut-loc-h45-dap-noi-20", "name": "Hút lộc H45 đắp nổi", "size": "Ø43 x H45", "unit": "chiếc", "price": 36000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-21", "slug": "hut-loc-h40-dap-noi-21", "name": "Hút lộc H40 đắp nổi", "size": "Ø38 x H40", "unit": "chiếc", "price": 24200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-22", "slug": "hut-loc-h35-dap-noi-22", "name": "Hút lộc H35 đắp nổi", "size": "Ø31 x H35", "unit": "chiếc", "price": 18000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-23", "slug": "hut-loc-h30-dap-noi-23", "name": "Hút lộc H30 đắp nổi", "size": "Ø25 x H30", "unit": "chiếc", "price": 9700000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-24", "slug": "hut-loc-h45-24", "name": "Hút lộc H45", "size": "Ø42 x H45", "unit": "chiếc", "price": 18700000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-25", "slug": "hut-loc-h40-25", "name": "Hút lộc H40", "size": "Ø38 x H40", "unit": "chiếc", "price": 13300000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-26", "slug": "hut-loc-h40-nghe-nhan-ve-3d-26", "name": "Hút lộc H40 nghệ nhân vẽ 3D", "size": "Ø38 x H40", "unit": "chiếc", "price": 17000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-27", "slug": "hut-loc-h35-27", "name": "Hút lộc H35", "size": "Ø31 x H35", "unit": "chiếc", "price": 9000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-28", "slug": "hut-loc-h30-28", "name": "Hút lộc H30", "size": "Ø25 x H30", "unit": "chiếc", "price": 4800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-29", "slug": "hut-loc-h25-29", "name": "Hút lộc H25", "size": "Ø22 x H25", "unit": "chiếc", "price": 2900000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-30", "slug": "hut-loc-h23-30", "name": "Hút lộc H23", "size": "Ø21 x H23", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-31", "slug": "hut-loc-h19-31", "name": "Hút lộc H19", "size": "Ø17 x H19", "unit": "chiếc", "price": 1400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-32", "slug": "binh-thien-nga-32", "name": "Bình thiên nga", "size": "Ø24 x H33", "unit": "chiếc", "price": 4800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-33", "slug": "binh-truong-phuc-h28-33", "name": "Bình trường phúc H28", "size": "Ø22 x H28", "unit": "chiếc", "price": 2900000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-34", "slug": "binh-phuong-hoang-h21-34", "name": "Bình phượng hoàng H21", "size": "Ø19 x H21", "unit": "chiếc", "price": 2900000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-35", "slug": "binh-phuong-hoang-h28-35", "name": "Bình phượng hoàng H28", "size": "Ø23 x H28", "unit": "chiếc", "price": 3400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-36", "slug": "qua-trung-h45-36", "name": "Quả trứng H45", "size": "Ø38 x H45", "unit": "chiếc", "price": 8000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-37", "slug": "qua-trung-h38-37", "name": "Quả trứng H38", "size": "Ø30 x H38", "unit": "chiếc", "price": 5300000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-38", "slug": "qua-trung-h30-38", "name": "Quả trứng H30", "size": "Ø24 x H30", "unit": "chiếc", "price": 4400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-39", "slug": "qua-trung-h25-39", "name": "Quả trứng H25", "size": "Ø20 x H25", "unit": "chiếc", "price": 2900000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-40", "slug": "qua-trung-h15-40", "name": "Quả trứng H15", "size": "Ø14 x H15", "unit": "chiếc", "price": 1700000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-41", "slug": "binh-tran-bao-h20-41", "name": "Bình Trấn Bảo H20", "size": "Ø21 x H20", "unit": "chiếc", "price": 3400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-42", "slug": "binh-tran-bao-h27-42", "name": "Bình Trấn Bảo H27", "size": "Ø27 x H27", "unit": "chiếc", "price": 5800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-43", "slug": "bao-binh-h52-43", "name": "Bảo Bình H52", "size": "Ø30 x H52", "unit": "chiếc", "price": 9700000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-44", "slug": "bao-binh-h80-44", "name": "Bảo Bình H80", "size": "Ø43 x H80", "unit": "chiếc", "price": 36300000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-45", "slug": "binh-bao-chau-h28-45", "name": "Bình bảo châu H28", "size": "Ø21 x H28", "unit": "chiếc", "price": 2900000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-46", "slug": "binh-thien-phuc-h34-46", "name": "Bình thiên phúc H34", "size": "Ø20 x H34", "unit": "chiếc", "price": 4800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-47", "slug": "binh-hoa-nhu-y-h35-47", "name": "Bình hoa như ý H35", "size": "Ø17 x H35", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-48", "slug": "binh-cat-tuong-h21-48", "name": "Bình cát tường H21", "size": "Ø20 x H21", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-49", "slug": "binh-thien-huong-h28-49", "name": "Bình thiên hương H28", "size": "Ø19 x H28", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-50", "slug": "binh-phi-yen-h35-50", "name": "Bình phi yến H35", "size": "Ø16 x H35", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-51", "slug": "binh-hoa-truc-diem-51", "name": "Bình hoa trúc diễm", "size": "Ø15 x H27", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-52", "slug": "binh-hoa-thien-kim-52", "name": "Bình hoa thiên kim", "size": "Ø16.5 x H28", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-53", "slug": "binh-hoa-mai-h27-53", "name": "Bình hoa mai H27", "size": "Ø20 x H27", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-54", "slug": "binh-hoa-mau-don-h27-54", "name": "Bình hoa mẫu đơn H27", "size": "Ø20 x H27", "unit": "chiếc", "price": 2900000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-55", "slug": "ong-dung-but-55", "name": "Ống đựng bút", "size": "Ø8 x H10", "unit": "chiếc", "price": 850000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-56", "slug": "bat-tha-hoa-56", "name": "Bát thả hoa", "size": "Ø25 x H7", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-57", "slug": "cup-h30-57", "name": "Cúp H30", "size": "Ø24 x H30", "unit": "chiếc", "price": 2900000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-58", "slug": "cup-h38-58", "name": "Cúp H38", "size": "Ø26 x H38", "unit": "chiếc", "price": 4800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-59", "slug": "trong-dong-f12-59", "name": "Trống đồng F12", "size": "Ø12 x H10", "unit": "chiếc", "price": 1700000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-60", "slug": "trong-dong-f16-60", "name": "Trống đồng F16", "size": "Ø16 x H13", "unit": "chiếc", "price": 2600000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-61", "slug": "gat-tan-s2-61", "name": "Gạt tàn S2", "size": "Ø14 x H4", "unit": "chiếc", "price": 850000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-62", "slug": "gat-tan-s1-62", "name": "Gạt tàn S1", "size": "Ø20 x H5", "unit": "chiếc", "price": 660000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-63", "slug": "coc-dia-63", "name": "Cốc + đĩa", "size": "Ø7 x H8.5", "unit": "Chiếc", "price": 660000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-64", "slug": "binh-hoa-tulip-64", "name": "Bình hoa tulip", "size": "Ø18 x H28", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-65", "slug": "binh-van-phuc-h28-65", "name": "Bình vạn phúc H28", "size": "Ø23 x H28", "unit": "chiếc", "price": 3900000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-66", "slug": "dia-gom-phi-23-ke-66", "name": "Đĩa gốm phi 23 + kệ", "size": "Ø23", "unit": "chiếc", "price": 1400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-67", "slug": "dia-gom-phi-26-ke-67", "name": "Đĩa gốm phi 26 + kệ", "size": "Ø26", "unit": "chiếc", "price": 1800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-68", "slug": "dia-gom-phi-30-ke-68", "name": "Đĩa gốm phi 30 + kệ", "size": "Ø30", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-69", "slug": "dia-gom-phi-35-ke-69", "name": "Đĩa gốm phi 35 + kệ", "size": "Ø35", "unit": "chiếc", "price": 3600000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-70", "slug": "dia-gom-phi-f60-70", "name": "Đĩa gốm phi F60", "size": "Ø60", "unit": "chiếc", "price": 24200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-71", "slug": "bo-tranh-tu-quy-40x80-da-bao-gom-khung-71", "name": "Bộ tranh tứ quý 40x80 (đã bao gồm khung)", "size": "H80", "unit": "Bộ", "price": 23000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-72", "slug": "mai-binh-tich-loc-h60-72", "name": "Mai bình tích lộc H60", "size": "Ø28 x H60", "unit": "Chiếc", "price": 11000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-73", "slug": "mai-binh-tich-loc-h45-73", "name": "Mai bình tích lộc H45", "size": "Ø22 x H45", "unit": "Chiếc", "price": 4800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-74", "slug": "binh-mai-h43-74", "name": "Bình mai H43", "size": "Ø28 x H43", "unit": "chiếc", "price": 8500000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-75", "slug": "binh-mai-h38-75", "name": "Bình mai H38", "size": "Ø25 x H38", "unit": "chiếc", "price": 4800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-76", "slug": "binh-thong-f60-76", "name": "Bình thống F60", "size": "Ø60 x H56", "unit": "chiếc", "price": 36300000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-77", "slug": "binh-thong-f50-77", "name": "Bình thống F50", "size": "Ø50 x H45", "unit": "chiếc", "price": 30800000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-78", "slug": "binh-thong-f40-78", "name": "Bình thống F40", "size": "Ø40 x H32", "unit": "chiếc", "price": 26400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-79", "slug": "binh-dai-phuc-h65-79", "name": "Bình đại phúc H65", "size": "Ø40 x H65", "unit": "chiếc", "price": 18200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-80", "slug": "luc-binh-ly-ngu-h38-80", "name": "Lục bình lý ngư H38", "size": "Ø20 x H38", "unit": "chiếc", "price": 4400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-81", "slug": "binh-binh-an-h38-81", "name": "Bình bình an H38", "size": "Ø20 x H38", "unit": "chiếc", "price": 4400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-82", "slug": "binh-ho-lo-h60-82", "name": "Bình hồ lô H60", "size": "", "unit": "chiếc", "price": 18200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-83", "slug": "binh-lao-vong-h28-83", "name": "Bình lão vọng H28", "size": "Ø19 x H28", "unit": "Chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-84", "slug": "binh-hoa-sen-vang-kim-h28-84", "name": "Bình hoa sen vàng kim H28", "size": "Ø18 x H28", "unit": "chiếc", "price": 2400000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-85", "slug": "tuong-ca-chep-85", "name": "Tượng cá chép", "size": "40 x 18 x H35", "unit": "Chiếc", "price": 7300000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-86", "slug": "binh-voi-h44-quai-tron-86", "name": "Bình vôi H44 quai trơn", "size": "Ø35 x H44", "unit": "chiếc", "price": 14500000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-87", "slug": "hu-tra-s1-200g-87", "name": "Hũ trà S1 200g", "size": "", "unit": "Chiếc", "price": 2000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-88", "slug": "hu-tra-s2-nap-dong-100g-88", "name": "Hũ trà S2 nắp đồng 100g", "size": "", "unit": "Chiếc", "price": 1200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-89", "slug": "hu-tra-s2-nap-gom-100g-89", "name": "Hũ trà S2 nắp gốm 100g", "size": "", "unit": "Chiếc", "price": 1300000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-90", "slug": "luc-binh-h215-va-ky-h21-90", "name": "Lục bình H215 và Kỷ H21", "size": "Ø58 x H236", "unit": "đôi", "price": 484000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-91", "slug": "loc-binh-h190-va-ky-h20-91", "name": "Lộc bình H190 và Kỷ H20", "size": "Ø55 x H210", "unit": "đôi", "price": 242000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-92", "slug": "loc-binh-h160-va-ky-h15-92", "name": "Lộc bình H160 và Kỷ H15", "size": "Ø46 x H175", "unit": "đôi", "price": 145200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-93", "slug": "loc-binh-h150-va-ky-h15-93", "name": "Lộc bình H150 và Kỷ H15", "size": "Ø44 x H165", "unit": "đôi", "price": 131000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-94", "slug": "loc-binh-h140-va-ky-h14-94", "name": "Lộc bình H140 và Kỷ H14", "size": "Ø40 x H154", "unit": "đôi", "price": 116600000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-95", "slug": "loc-binh-h130-va-ky-h14-95", "name": "Lộc bình H130 và Kỷ H14", "size": "Ø39 x H144", "unit": "đôi", "price": 101200000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "binh_vangkim-96", "slug": "loc-binh-h120-va-ky-h12-96", "name": "Lộc bình H120 và Kỷ H12", "size": "Ø38 x H132", "unit": "đôi", "price": 88000000, "cat": "binh", "catLabel": "Bình gốm trang trí", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_moc-1", "slug": "bat-huong-phi-12-1", "name": "Bát hương phi 12", "size": "Ø120 x H100", "unit": "Chiếc", "price": 300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-2", "slug": "bat-huong-phi-14-2", "name": "Bát hương phi 14", "size": "Ø140 x H135", "unit": "Chiếc", "price": 325000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-3", "slug": "bat-huong-phi-16-3", "name": "Bát hương phi 16", "size": "Ø160 x H145", "unit": "Chiếc", "price": 370000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-4", "slug": "bat-huong-phi-18-4", "name": "Bát hương phi 18", "size": "Ø180 x H155", "unit": "Chiếc", "price": 450000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-5", "slug": "bat-huong-phi-20-5", "name": "Bát hương phi 20", "size": "Ø200 x H165", "unit": "Chiếc", "price": 650000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-6", "slug": "bat-huong-phi-22-6", "name": "Bát hương phi 22", "size": "Ø220 x H200", "unit": "Chiếc", "price": 760000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-7", "slug": "bat-huong-phi-24-7", "name": "Bát hương phi 24", "size": "Ø240 x H220", "unit": "Chiếc", "price": 970000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-8", "slug": "bat-huong-phi-26-8", "name": "Bát hương phi 26", "size": "Ø260 x H220", "unit": "Chiếc", "price": 1400000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-9", "slug": "bat-huong-phi-30-9", "name": "Bát hương phi 30", "size": "Ø300 x H250", "unit": "Chiếc", "price": 2160000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-10", "slug": "bat-huong-phi-35-10", "name": "Bát hương phi 35", "size": "Ø350 x H280", "unit": "Chiếc", "price": 3240000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-11", "slug": "mam-bong-phi-23-11", "name": "Mâm bồng phi 23", "size": "Ø220 x H50", "unit": "Chiếc", "price": 390000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-12", "slug": "mam-bong-phi-27-12", "name": "Mâm bồng phi 27", "size": "Ø270 x H75", "unit": "Chiếc", "price": 520000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-13", "slug": "mam-bong-phi-30-13", "name": "Mâm bồng phi 30", "size": "Ø300 x H80", "unit": "Chiếc", "price": 730000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-14", "slug": "mam-bong-phi-35-14", "name": "Mâm bồng phi 35", "size": "Ø350 x H100", "unit": "Chiếc", "price": 1080000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-15", "slug": "choe-h15-15", "name": "Choé H15", "size": "Ø80 x H150", "unit": "Chiếc", "price": 240000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-16", "slug": "choe-h17-16", "name": "Choé H17", "size": "Ø90 x H170", "unit": "Chiếc", "price": 300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-17", "slug": "choe-h18-17", "name": "Choé H18", "size": "Ø100 x H180", "unit": "Chiếc", "price": 350000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-18", "slug": "choe-h22-18", "name": "Choé H22", "size": "Ø120 x H220", "unit": "Chiếc", "price": 450000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-19", "slug": "choe-h45-19", "name": "Choé H45", "size": "Ø240 x H450", "unit": "Chiếc", "price": 3460000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-20", "slug": "choe-h52-20", "name": "Chóe H52", "size": "Ø300 x H520", "unit": "Chiếc", "price": 4320000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-21", "slug": "choe-h60-21", "name": "Chóe H60", "size": "Ø340 x H600", "unit": "Chiếc", "price": 5400000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-22", "slug": "choe-h80-22", "name": "Chóe H80", "size": "Ø500 x H800", "unit": "Chiếc", "price": 8640000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-23", "slug": "choe-h105-23", "name": "Chóe H105", "size": "Ø700 x H1050", "unit": "Chiếc", "price": 38900000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-24", "slug": "choe-h135-24", "name": "Chóe H135", "size": "Ø900 x H1350", "unit": "Chiếc", "price": 86400000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-25", "slug": "bo-5-chen-tho-25", "name": "Bộ 5 chén thờ", "size": "320x65xH60", "unit": "Bộ", "price": 370000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-26", "slug": "bo-3-chen-tho-26", "name": "Bộ 3 chén thờ", "size": "220x65xH60", "unit": "Bộ", "price": 260000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-27", "slug": "bo-tra-tho-27", "name": "Bộ trà thờ", "size": "", "unit": "Bộ", "price": 300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-28", "slug": "ong-huong-h19-28", "name": "Ống hương H19", "size": "Ø100 x H190", "unit": "Chiếc", "price": 220000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-29", "slug": "ong-huong-h23-29", "name": "Ống hương H23", "size": "Ø120 x H230", "unit": "Chiếc", "price": 300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-30", "slug": "chan-nen-30", "name": "Chân nến", "size": "Ø100 x H70", "unit": "Chiếc", "price": 110000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-31", "slug": "nam-h18-31", "name": "Nậm H18", "size": "Ø100 x H180", "unit": "chiếc", "price": 150000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-32", "slug": "nam-h22-32", "name": "Nậm H22", "size": "Ø12 x H22", "unit": "chiếc", "price": 240000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-33", "slug": "den-dau-h16-33", "name": "Đèn dầu H16", "size": "Ø80 x H160", "unit": "chiếc", "price": 220000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-34", "slug": "den-dau-h20-34", "name": "Đèn dầu H20", "size": "Ø100 x H200", "unit": "chiếc", "price": 260000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-35", "slug": "dia-trau-35", "name": "Đĩa trầu", "size": "Ø140 x H100", "unit": "chiếc", "price": 240000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-36", "slug": "bat-cung-36", "name": "Bát cúng", "size": "", "unit": "Chiếc", "price": 48000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-37", "slug": "bat-sam-37", "name": "Bát sâm", "size": "", "unit": "Chiếc", "price": 150000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-38", "slug": "tuong-than-tai-h20-38", "name": "Tượng thần tài H20", "size": "", "unit": "Ông", "price": 650000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-39", "slug": "tuong-than-tai-h25-39", "name": "Tượng thần tài H25", "size": "Ø200 x H250", "unit": "Ông", "price": 1300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-40", "slug": "tuong-than-tai-h36-40", "name": "Tượng thần tài H36", "size": "", "unit": "Ông", "price": 2160000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-41", "slug": "thiem-thu-h14-41", "name": "Thiềm thừ H14", "size": "Ø120 x H140", "unit": "Ông", "price": 650000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-42", "slug": "thiem-thu-h16-42", "name": "Thiềm thừ H16", "size": "Ø140 x H160", "unit": "Ông", "price": 1080000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-43", "slug": "ty-huu-h14-43", "name": "Tỳ hưu H14", "size": "Ø120 x H140", "unit": "Ông", "price": 650000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-44", "slug": "ty-huu-h16-44", "name": "Tỳ hưu H16", "size": "Ø140 x H160", "unit": "Ông", "price": 1080000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-45", "slug": "bo-tam-da-45", "name": "Bộ tam đa", "size": "H500", "unit": "Bộ", "price": 8100000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-46", "slug": "lo-hoa-h23-46", "name": "Lọ hoa H23", "size": "Ø90 x H230", "unit": "Chiếc", "price": 220000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-47", "slug": "lo-hoa-h25-47", "name": "Lọ hoa H25", "size": "Ø100 x H250", "unit": "Chiếc", "price": 260000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-48", "slug": "binh-thien-tam-h25-48", "name": "Bình Thiên Tâm H25", "size": "Ø120 x H25", "unit": "Chiếc", "price": 320000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-49", "slug": "binh-thien-tam-h28-49", "name": "Bình Thiên Tâm H28", "size": "Ø130 x H28", "unit": "Chiếc", "price": 430000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-50", "slug": "binh-thien-tam-h33-50", "name": "Bình Thiên Tâm H33", "size": "Ø140 x H33", "unit": "Chiếc", "price": 600000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-51", "slug": "lo-hoa-h27-51", "name": "Lọ hoa H27", "size": "Ø120 x H270", "unit": "chiếc", "price": 300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-52", "slug": "lo-hoa-h33-52", "name": "Lọ Hoa H33", "size": "Ø180 x H330", "unit": "chiếc", "price": 540000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-53", "slug": "luc-binh-h45-53", "name": "Lục bình H45", "size": "Ø210 x H450", "unit": "chiếc", "price": 970000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-54", "slug": "luc-binh-h50-54", "name": "Lục bình H50", "size": "Ø220 x H500", "unit": "chiếc", "price": 1300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-55", "slug": "luc-binh-h60-55", "name": "Lục bình H60", "size": "Ø250 x H600", "unit": "chiếc", "price": 2160000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-56", "slug": "bat-huong-phi-14-noi-56", "name": "Bát hương phi 14 nổi", "size": "Ø140 x H135", "unit": "Chiếc", "price": 380000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-57", "slug": "bat-huong-phi-16-noi-57", "name": "Bát hương phi 16 nổi", "size": "Ø160 x H145", "unit": "Chiếc", "price": 430000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-58", "slug": "bat-huong-phi-18-noi-58", "name": "Bát hương phi 18 nổi", "size": "Ø180 x H155", "unit": "Chiếc", "price": 710000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-59", "slug": "bat-huong-phi-20-noi-59", "name": "Bát hương phi 20 nổi", "size": "Ø200 x H165", "unit": "Chiếc", "price": 780000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-60", "slug": "bat-huong-phi-22-noi-60", "name": "Bát hương phi 22 nổi", "size": "Ø220 x H200", "unit": "Chiếc", "price": 1300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-61", "slug": "bat-huong-phi-24-noi-61", "name": "Bát hương phi 24 nổi", "size": "Ø240 x H220", "unit": "Chiếc", "price": 1730000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-62", "slug": "bat-huong-phi-26-noi-62", "name": "Bát hương phi 26 nổi", "size": "Ø260 x H220", "unit": "Chiếc", "price": 2160000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-63", "slug": "bat-huong-phi-30-noi-63", "name": "Bát hương phi 30 nổi", "size": "Ø300 x H250", "unit": "Chiếc", "price": 2800000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-64", "slug": "bo-dinh-hac-noi-s1-64", "name": "Bộ đỉnh hạc nổi S1", "size": "", "unit": "Bộ", "price": 21600000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_moc-65", "slug": "bo-dinh-hac-noi-s2-65", "name": "Bộ đỉnh hạc nổi S2", "size": "", "unit": "Bộ", "price": 14600000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "moc", "subLabel": "Truyền thống"}, {"id": "dotho_vangkim-1", "slug": "bat-huong-phi-12-vk-1", "name": "Bát hương phi 12 VK", "size": "Ø120 x H100", "unit": "Chiếc", "price": 820000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-2", "slug": "bat-huong-phi-14-vk-2", "name": "Bát hương phi 14 VK", "size": "Ø140 x H135", "unit": "Chiếc", "price": 1050000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-3", "slug": "bat-huong-phi-16-vk-3", "name": "Bát hương phi 16 VK", "size": "Ø160 x H145", "unit": "Chiếc", "price": 1260000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-4", "slug": "bat-huong-phi-18-vk-4", "name": "Bát hương phi 18 VK", "size": "Ø180 x H155", "unit": "Chiếc", "price": 1800000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-5", "slug": "bat-huong-phi-20-vk-5", "name": "Bát hương phi 20 VK", "size": "Ø200 x H165", "unit": "Chiếc", "price": 2400000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-6", "slug": "bat-huong-phi-22-vk-6", "name": "Bát hương phi 22 VK", "size": "Ø220 x H200", "unit": "Chiếc", "price": 2900000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-7", "slug": "bat-huong-phi-24-vk-7", "name": "Bát hương phi 24 VK", "size": "Ø240 x H220", "unit": "Chiếc", "price": 3400000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-8", "slug": "bat-huong-phi-26-vk-8", "name": "Bát hương phi 26 VK", "size": "Ø260 x H220", "unit": "Chiếc", "price": 4100000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-9", "slug": "bat-huong-phi-30-vk-9", "name": "Bát hương phi 30 VK", "size": "Ø300 x H250", "unit": "Chiếc", "price": 5600000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-10", "slug": "bat-huong-phi-35-vk-10", "name": "Bát hương phi 35 VK", "size": "Ø350 x H280", "unit": "Chiếc", "price": 9700000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-11", "slug": "bat-huong-phi-40-vk-11", "name": "Bát hương phi 40 VK", "size": "Ø400 x H300", "unit": "Chiếc", "price": 17000000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-12", "slug": "mam-bong-phi-23-vk-12", "name": "Mâm bồng phi 23 VK", "size": "Ø220 x H50", "unit": "Chiếc", "price": 1300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-13", "slug": "mam-bong-phi-27-vk-13", "name": "Mâm bồng phi 27 VK", "size": "Ø270 x H75", "unit": "Chiếc", "price": 1900000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-14", "slug": "mam-bong-phi-30-vk-14", "name": "Mâm bồng phi 30 VK", "size": "Ø300 x H80", "unit": "Chiếc", "price": 2200000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-15", "slug": "mam-bong-phi-35-vk-15", "name": "Mâm bồng phi 35 VK", "size": "Ø350 x H100", "unit": "Chiếc", "price": 2550000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-16", "slug": "choe-h15-vk-16", "name": "Choé H15 VK", "size": "Ø80 x H150", "unit": "Chiếc", "price": 730000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-17", "slug": "choe-h17-vk-17", "name": "Choé H17 VK", "size": "Ø90 x H170", "unit": "Chiếc", "price": 800000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-18", "slug": "choe-h18-vk-18", "name": "Choé H18 VK", "size": "Ø100 x H180", "unit": "Chiếc", "price": 880000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-19", "slug": "choe-h22-vk-19", "name": "Choé H22 VK", "size": "Ø120 x H220", "unit": "Chiếc", "price": 970000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-20", "slug": "choe-h45-vk-20", "name": "Choé H45 VK", "size": "Ø240 x H450", "unit": "Chiếc", "price": 11000000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-21", "slug": "choe-h52-vk-21", "name": "Chóe H52 VK", "size": "Ø300 x H520", "unit": "Chiếc", "price": 14500000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-22", "slug": "choe-h60-vk-22", "name": "Chóe H60 VK", "size": "Ø340 x H600", "unit": "Chiếc", "price": 17000000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-23", "slug": "choe-h80-vk-23", "name": "Chóe H80 VK", "size": "Ø500 x H800", "unit": "Chiếc", "price": 44000000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-24", "slug": "choe-h105-vk-24", "name": "Chóe H105 VK", "size": "Ø700 x H1050", "unit": "Chiếc", "price": 130900000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-25", "slug": "choe-h135-vk-25", "name": "Chóe H135 VK", "size": "Ø900 x H1350", "unit": "Chiếc", "price": 242000000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-26", "slug": "bo-5-chen-tho-vk-26", "name": "Bộ 5 chén thờ VK", "size": "320x65xH60", "unit": "Bộ", "price": 1300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-27", "slug": "bo-3-chen-tho-vk-27", "name": "Bộ 3 chén thờ VK", "size": "220x65xH60", "unit": "Bộ", "price": 940000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-28", "slug": "bo-tra-tho-28", "name": "Bộ trà thờ", "size": "", "unit": "Bộ", "price": 1050000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-29", "slug": "ong-huong-h19-vk-29", "name": "Ống hương H19 VK", "size": "Ø100 x H190", "unit": "Chiếc", "price": 990000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-30", "slug": "ong-huong-h23-vk-30", "name": "Ống hương H23 VK", "size": "Ø120 x H230", "unit": "Chiếc", "price": 1200000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-31", "slug": "chan-nen-vk-31", "name": "Chân nến VK", "size": "Ø100 x H70", "unit": "Chiếc", "price": 530000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-32", "slug": "nam-h18-vk-32", "name": "Nậm H18 VK", "size": "Ø100 x H180", "unit": "chiếc", "price": 730000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-33", "slug": "nam-h22-vk-33", "name": "Nậm H22 VK", "size": "Ø120 x H220", "unit": "chiếc", "price": 900000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-34", "slug": "den-dau-h16-vk-34", "name": "Đèn dầu H16 VK", "size": "Ø80 x H160", "unit": "chiếc", "price": 800000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-35", "slug": "den-dau-h20-vk-35", "name": "Đèn dầu H20 VK", "size": "Ø100 x H200", "unit": "chiếc", "price": 1100000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-36", "slug": "bat-cung-36", "name": "Bát cúng", "size": "", "unit": "Chiếc", "price": 240000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-37", "slug": "bat-sam-37", "name": "Bát sâm", "size": "", "unit": "Chiếc", "price": 800000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-38", "slug": "dia-trau-vk-38", "name": "Đĩa trầu VK", "size": "Ø140 x H100", "unit": "chiếc", "price": 800000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-39", "slug": "tuong-than-tai-h20-39", "name": "Tượng thần tài H20", "size": "H200", "unit": "Ông", "price": 2000000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-40", "slug": "tuong-than-tai-h25-40", "name": "Tượng thần tài H25", "size": "H250", "unit": "Ông", "price": 3850000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-41", "slug": "tuong-than-tai-h36-41", "name": "Tượng thần tài H36", "size": "H360", "unit": "Ông", "price": 7300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-42", "slug": "thiem-thu-h14-42", "name": "Thiềm thừ H14", "size": "Ø120 x H140", "unit": "Ông", "price": 1700000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-43", "slug": "thiem-thu-h16-43", "name": "Thiềm thừ H16", "size": "Ø140 x H160", "unit": "Ông", "price": 2400000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-44", "slug": "ty-huu-h14-44", "name": "Tỳ hưu H14", "size": "Ø120 x H140", "unit": "Ông", "price": 1700000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-45", "slug": "ty-huu-h16-45", "name": "Tỳ hưu H16", "size": "Ø140 x H160", "unit": "Ông", "price": 2400000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-46", "slug": "bo-tam-da-46", "name": "Bộ tam đa", "size": "H500", "unit": "Bộ", "price": 23100000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-47", "slug": "lo-hoa-h23-47", "name": "Lọ hoa H23", "size": "Ø90 x H230", "unit": "Chiếc", "price": 860000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-48", "slug": "lo-hoa-h25-48", "name": "Lọ hoa H25", "size": "Ø100 x H250", "unit": "Chiếc", "price": 960000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-49", "slug": "binh-thien-tam-h25-49", "name": "Bình Thiên Tâm H25", "size": "Ø12 x H25", "unit": "Chiếc", "price": 1200000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-50", "slug": "binh-thien-tam-h28-50", "name": "Bình Thiên Tâm H28", "size": "Ø13 x H28", "unit": "Chiếc", "price": 1900000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-51", "slug": "binh-thien-tam-h33-51", "name": "Bình Thiên Tâm H33", "size": "Ø14 x H33", "unit": "Chiếc", "price": 2640000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-52", "slug": "lo-hoa-h27-vk-52", "name": "Lọ hoa H27 VK", "size": "Ø120 x H270", "unit": "chiếc", "price": 1430000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-53", "slug": "lo-hoa-h33-vk-53", "name": "Lọ hoa H33 VK", "size": "Ø180 x H330", "unit": "chiếc", "price": 2400000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-54", "slug": "luc-binh-h45-vk-54", "name": "Lục bình H45 VK", "size": "Ø210 x H450", "unit": "chiếc", "price": 4400000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-55", "slug": "luc-binh-h50-vk-55", "name": "Lục bình H50 VK", "size": "Ø220 x H500", "unit": "chiếc", "price": 5300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-56", "slug": "luc-binh-h60-vk-56", "name": "Lục bình H60 VK", "size": "Ø250 x H600", "unit": "chiếc", "price": 9250000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-57", "slug": "bat-huong-phi-14-noi-vk-57", "name": "Bát hương phi 14 nổi VK", "size": "Ø140 x H135", "unit": "Chiếc", "price": 2100000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-58", "slug": "bat-huong-phi-16-noi-vk-58", "name": "Bát hương phi 16 nổi VK", "size": "Ø160 x H145", "unit": "Chiếc", "price": 2300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-59", "slug": "bat-huong-phi-18-noi-vk-59", "name": "Bát hương phi 18 nổi VK", "size": "Ø180 x H155", "unit": "Chiếc", "price": 3150000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-60", "slug": "bat-huong-phi-20-noi-vk-60", "name": "Bát hương phi 20 nổi VK", "size": "Ø200 x H165", "unit": "Chiếc", "price": 3600000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-61", "slug": "bat-huong-phi-22-noi-vk-61", "name": "Bát hương phi 22 nổi VK", "size": "Ø220 x H200", "unit": "Chiếc", "price": 4400000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-62", "slug": "bat-huong-phi-24-noi-vk-62", "name": "Bát hương phi 24 nổi VK", "size": "Ø240 x H220", "unit": "Chiếc", "price": 4840000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-63", "slug": "bat-huong-phi-26-noi-vk-63", "name": "Bát hương phi 26 nổi VK", "size": "Ø260 x H220", "unit": "Chiếc", "price": 6050000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-64", "slug": "bat-huong-phi-30-noi-vk-64", "name": "Bát hương phi 30 nổi VK", "size": "Ø300 x H250", "unit": "Chiếc", "price": 7250000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-65", "slug": "bo-dinh-hac-noi-s1-vk-65", "name": "Bộ đỉnh hạc nổi S1 VK", "size": "", "unit": "Bộ", "price": 36300000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "dotho_vangkim-66", "slug": "bo-dinh-hac-noi-s2-vk-66", "name": "Bộ đỉnh hạc nổi S2 VK", "size": "", "unit": "Bộ", "price": 26600000, "cat": "dotho", "catLabel": "Đồ thờ cúng", "sub": "vangkim", "subLabel": "Vàng kim"}, {"id": "chanke-1", "slug": "chan-ke-s1-1", "name": "Chân kê S1", "size": "Ø38 x H17", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 400000, "quay_chi": 500000, "ke_vang": 650000, "hang_vang": 900000}, "price": 400000, "ghichu": "Lục bình H160"}, {"id": "chanke-2", "slug": "chan-ke-s2-2", "name": "Chân kê S2", "size": "Ø35 x H15", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 350000, "quay_chi": 450000, "ke_vang": 550000, "hang_vang": 800000}, "price": 350000, "ghichu": "Lục bình H150, phú quý H85"}, {"id": "chanke-3", "slug": "chan-ke-s3-3", "name": "Chân kê S3", "size": "Ø30 x H12", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 300000, "quay_chi": 350000, "ke_vang": 400000, "hang_vang": 550000}, "price": 300000, "ghichu": "Lục bình H120, choé H60"}, {"id": "chanke-4", "slug": "chan-ke-s4-4", "name": "Chân kê S4", "size": "Ø27 x H11", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 150000, "quay_chi": 200000, "ke_vang": 250000, "hang_vang": 350000}, "price": 150000, "ghichu": "PQ H65, Hút lộc H45, hoa lam H60, tỳ bà H75, trứng H45"}, {"id": "chanke-5", "slug": "chan-ke-s5-5", "name": "Chân kê S5", "size": "Ø25 x H10", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 140000, "quay_chi": 170000, "ke_vang": 200000, "hang_vang": 280000}, "price": 140000, "ghichu": "Chóe H52"}, {"id": "chanke-6", "slug": "chan-ke-s6-6", "name": "Chân kê S6", "size": "Ø24 x H9", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 120000, "quay_chi": 150000, "ke_vang": 180000, "hang_vang": 220000}, "price": 120000, "ghichu": "Hút lộc H40"}, {"id": "chanke-7", "slug": "chan-ke-s7-7", "name": "Chân kê S7", "size": "Ø22 x H8", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 100000, "quay_chi": 120000, "ke_vang": 150000, "hang_vang": 170000}, "price": 100000, "ghichu": "Hút lộc H35, Trứng H38"}, {"id": "chanke-8", "slug": "chan-ke-s8-8", "name": "Chân kê S8", "size": "Ø20 x H8", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 80000, "quay_chi": 90000, "ke_vang": 110000, "hang_vang": 130000}, "price": 80000, "ghichu": "PQ H50, hoa lam H45, trứng H30"}, {"id": "chanke-9", "slug": "chan-ke-s9-9", "name": "Chân kê S9", "size": "Ø18 x H7", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 70000, "quay_chi": 80000, "ke_vang": 90000, "hang_vang": 110000}, "price": 70000, "ghichu": "PQ H45, Hút lộc H30, hoa lam H37, tỳ bà H57, trứng H25"}, {"id": "chanke-10", "slug": "chan-ke-s10-10", "name": "Chân kê S10", "size": "Ø16 x H6,5", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 60000, "quay_chi": 70000, "ke_vang": 80000, "hang_vang": 90000}, "price": 60000, "ghichu": "Bát hương 16"}, {"id": "chanke-11", "slug": "chan-ke-s11-11", "name": "Chân kê S11", "size": "Ø15 x H6,5", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 50000, "quay_chi": 60000, "ke_vang": 70000, "hang_vang": 90000}, "price": 50000, "ghichu": "Thiên phúc H34"}, {"id": "chanke-12", "slug": "chan-ke-s12-12", "name": "Chân kê S12", "size": "Ø14 x H6,5", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 40000, "quay_chi": 50000, "ke_vang": 60000, "hang_vang": 80000}, "price": 40000, "ghichu": "PQ H30, Hút lộc H25, hoa lam H29, tỳ bà H33"}, {"id": "chanke-13", "slug": "chan-ke-s13-13", "name": "Chân kê S13", "size": "Ø13 x H6", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 35000, "quay_chi": 50000, "ke_vang": 60000, "hang_vang": 80000}, "price": 35000, "ghichu": "Hút lộc H23, hoa lam H24, tỳ bà H28"}, {"id": "chanke-14", "slug": "chan-ke-s14-14", "name": "Chân kê S14", "size": "Ø10 x H5", "unit": "chiếc", "cat": "chanke", "catLabel": "Chân kê", "sub": "chanke", "subLabel": "Đế kê bình", "tiers": {"hang_moc": 30000, "quay_chi": 40000, "ke_vang": 50000, "hang_vang": 70000}, "price": 30000, "ghichu": "Hút lộc H19"}];
+
+</script>
+<script>
+/* ============================================================
+   CHU ĐẬU CERAMIC — CATALOG APP
+   ============================================================ */
+
+const fmtVND = n => n.toLocaleString('vi-VN') + ' đ';
+
+/* ---------- Category meta ---------- */
+const CATS = {
+  binh:   { label: 'Bình gốm trang trí', desc: 'Bình hoa, lộc bình, tỳ bà, mai bình và các dòng bình trang trí nội thất.' },
+  dotho:  { label: 'Đồ thờ cúng', desc: 'Bát hương, chóe, mâm bồng, đỉnh hạc và vật phẩm thờ cúng truyền thống.' },
+  chanke: { label: 'Chân kê', desc: 'Đế kê chuyên dụng, chọn theo đường kính đáy của từng dòng bình, chóe.' }
+};
+const SUBS = {
+  moc: 'Gốm mộc', vangkim: 'Vàng kim', chanke: 'Đế kê'
+};
+
+/* ---------- Illustrated glaze-ware icon system (signature motif) ---------- */
+let __iconSeq = 0;
+
+function shapeOf(name){
+  const n = name.toLowerCase();
+  if (/chuông/.test(n)) return 'bell';
+  if (/đĩa|mâm bồng/.test(n)) return 'plate';
+  if (/chân kê/.test(n)) return 'pedestal';
+  if (/tượng|thiềm thừ|tỳ hưu|thần tài|tam đa|cá chép/.test(n)) return 'statue';
+  if (/hồ lô/.test(n)) return 'gourd';
+  if (/trống đồng/.test(n)) return 'drum';
+  if (/lục bình|lộc bình/.test(n)) return 'floorvase';
+  if (/tỳ bà|mai bình|bình mai/.test(n)) return 'pearvase';
+  if (/quả trứng/.test(n)) return 'eggvase';
+  if (/chóe|choé/.test(n)) return 'jar';
+  if (/hũ|cúp|gạt tàn|ống đựng|ống hương|nậm|đèn dầu|đỉnh hạc/.test(n)) return 'pot';
+  if (/bát/.test(n)) return 'bowl';
+  if (/tranh/.test(n)) return 'frame';
+  return 'vase';
+}
+
+/* Body silhouette paths per shape — kept as clean, recognisable ceramic profiles */
+const BODY_PATHS = {
+  jar: `M100 18c-10 0-16 6-16 13 0 5 3 9 3 9-16 12-24 34-22 55-14 20-18 47-6 66 8 13 27 19 41 19s33-6 41-19c12-19 8-46-6-66 2-21-6-43-22-55 0 0 3-4 3-9 0-7-6-13-16-13z`,
+  gourd: `M100 20c-8 0-13 5-13 11 0 4 2 7 2 7-14 8-20 22-16 36-16 6-26 22-26 40 0 20 16 34 35 34h36c19 0 35-14 35-34 0-18-10-34-26-40 4-14-2-28-16-36 0 0 2-3 2-7 0-6-5-11-13-11z`,
+  floorvase: `M100 14c-8 0-13 6-11 13 1 5 4 7 4 7-17 11-24 28-21 46-16 16-22 38-22 62 0 32 22 58 50 58s50-26 50-58c0-24-6-46-22-62 3-18-4-35-21-46 0 0 3-2 4-7 2-7-3-13-11-13z`,
+  pearvase: `M100 16c-7 0-12 5-11 11 1 4 3 6 3 6-13 9-19 22-17 36-11 12-16 28-13 46 4 24 22 41 38 41s34-17 38-41c3-18-2-34-13-46 2-14-4-27-17-36 0 0 2-2 3-6 1-6-4-11-11-11z`,
+  eggvase: `M100 30c-26 0-42 34-42 72s16 78 42 78 42-40 42-78-16-72-42-72z`,
+  drum: `M52 70h96v18H52z M58 88c0 34 10 62 42 62s42-28 42-62z M100 150v20 M80 174h40`,
+  pot: `M72 60h56l-8 110c0 10-10 18-20 18s-20-8-20-18z`,
+  bowl: `M40 110c0 34 27 58 60 58s60-24 60-58`,
+  plate: `M100 120`,
+  bell: `M76 30h48v14c22 10 30 34 30 60v58H46v-58c0-26 8-50 30-60z`,
+  pedestal: `M40 150c0-30 27-54 60-54s60 24 60 54`,
+  statue: `M56 190c0-46 20-84 44-84s44 38 44 84z`,
+  frame: `M46 30h108v150H46z`,
+  vase: `M100 16c-9 0-15 7-13 15 1 6 5 9 5 9-20 14-30 34-27 56-18 22-25 55-10 76 9 13 27 18 45 18s36-5 45-18c15-21 8-54-10-76 3-22-7-42-27-56 0 0 4-3 5-9 2-8-4-15-13-15z`
+};
+
+/* A soft brushstroke + blossom motif painted onto the glazed body — reused
+   across vessel shapes so every SKU gets a distinct, hand-painted look
+   without needing bespoke art per product. */
+function paintedMotif(id, accent, cy){
+  const c = cy || 122;
+  return `
+    <g stroke="${accent}" fill="none" stroke-linecap="round" opacity="0.85">
+      <path d="M${100-34} ${c-6} Q100 ${c-24} ${100+34} ${c-6}" stroke-width="2.6"/>
+      <path d="M${100-26} ${c+16} Q100 ${c+2} ${100+26} ${c+16}" stroke-width="2"/>
+      <circle cx="${100-30}" cy="${c-8}" r="3.2" fill="${accent}" stroke="none"/>
+      <circle cx="${100+30}" cy="${c-8}" r="3.2" fill="${accent}" stroke="none"/>
+      <path d="M100 ${c-30}c-4-6-2-12 3-13 4 7 2 11-3 13z" fill="${accent}" stroke="none" opacity="0.9"/>
+    </g>`;
+}
+
+function shapePath(shape){
+  /* Legacy line-art call sites (hero / category icons) — flat outline only */
+  const d = BODY_PATHS[shape] || BODY_PATHS.vase;
+  switch(shape){
+    case 'plate':
+      return `<circle cx="100" cy="120" r="76" fill="none" stroke="currentColor" stroke-width="4"/>
+              <circle cx="100" cy="120" r="58" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="100" cy="120" r="18" fill="none" stroke="currentColor" stroke-width="2"/>`;
+    case 'bell':
+      return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="4"/>
+              <rect x="70" y="18" width="60" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="4"/>
+              <line x1="46" y1="162" x2="154" y2="162" stroke="currentColor" stroke-width="3"/>`;
+    case 'pedestal':
+      return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="4"/>
+              <ellipse cx="100" cy="150" rx="76" ry="18" fill="none" stroke="currentColor" stroke-width="4"/>
+              <ellipse cx="100" cy="96" rx="34" ry="10" fill="none" stroke="currentColor" stroke-width="3"/>`;
+    case 'statue':
+      return `<circle cx="100" cy="52" r="24" fill="none" stroke="currentColor" stroke-width="4"/>
+              <path d="${d}" fill="none" stroke="currentColor" stroke-width="4"/>
+              <line x1="56" y1="190" x2="144" y2="190" stroke="currentColor" stroke-width="3"/>`;
+    case 'pot':
+      return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="4"/>
+              <rect x="64" y="46" width="72" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="4"/>
+              <path d="M60 70c-14 6-14 30 0 36" fill="none" stroke="currentColor" stroke-width="3"/>
+              <path d="M140 70c14 6 14 30 0 36" fill="none" stroke="currentColor" stroke-width="3"/>`;
+    case 'bowl':
+      return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="4"/>
+              <ellipse cx="100" cy="110" rx="60" ry="16" fill="none" stroke="currentColor" stroke-width="4"/>`;
+    case 'frame':
+      return `<rect x="46" y="30" width="108" height="150" fill="none" stroke="currentColor" stroke-width="4"/>
+              <path d="M60 150l24-34 18 16 26-40 22 30" fill="none" stroke="currentColor" stroke-width="3"/>`;
+    case 'drum':
+      return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="4"/>`;
+    default:
+      return `<path d="${d}" fill="none" stroke="currentColor" stroke-width="4"/>
+              <rect x="63" y="92" width="74" height="11" fill="none" stroke="currentColor" stroke-width="3"/>`;
+  }
+}
+
+/* Full illustrated (filled + glazed + painted) product icon */
+function productIcon(p, size){
+  const uid = 'gz' + (__iconSeq++);
+  const shape = shapeOf(p.name);
+  const isGold = p.sub === 'vangkim';
+  const isChanke = p.sub === 'chanke' || p.cat === 'chanke';
+  const accent = isGold ? '#8A6A26' : (isChanke ? '#6B5D45' : '#1F3A63');
+  const glazeTop = isGold ? '#FBEFC9' : (isChanke ? '#E9DCC0' : '#F3F8FC');
+  const glazeBot = isGold ? '#E9C979' : (isChanke ? '#CBB98F' : '#D7E4EF');
+  const d = BODY_PATHS[shape] || BODY_PATHS.vase;
+
+  let extra = '';
+  let motif = '';
+  const bodyFill = `url(#${uid})`;
+
+  switch(shape){
+    case 'plate':
+      extra = `<circle cx="100" cy="120" r="76" fill="${bodyFill}" stroke="${accent}" stroke-width="3"/>
+               <circle cx="100" cy="120" r="58" fill="none" stroke="${accent}" stroke-width="1.6" opacity="0.6"/>
+               <circle cx="100" cy="120" r="18" fill="none" stroke="${accent}" stroke-width="1.4" opacity="0.6"/>`;
+      motif = paintedMotif(uid, accent, 120);
+      break;
+    case 'bell':
+      extra = `<path d="${d}" fill="${bodyFill}" stroke="${accent}" stroke-width="3"/>
+               <rect x="70" y="18" width="60" height="14" rx="3" fill="${accent}" opacity="0.85"/>
+               <line x1="46" y1="162" x2="154" y2="162" stroke="${accent}" stroke-width="2.5"/>`;
+      break;
+    case 'pedestal':
+      extra = `<path d="${d}" fill="${bodyFill}" stroke="${accent}" stroke-width="3"/>
+               <ellipse cx="100" cy="150" rx="76" ry="18" fill="${bodyFill}" stroke="${accent}" stroke-width="3"/>
+               <ellipse cx="100" cy="96" rx="34" ry="10" fill="none" stroke="${accent}" stroke-width="2"/>`;
+      break;
+    case 'statue':
+      extra = `<circle cx="100" cy="52" r="24" fill="${bodyFill}" stroke="${accent}" stroke-width="3"/>
+               <path d="${d}" fill="${bodyFill}" stroke="${accent}" stroke-width="3"/>
+               <line x1="56" y1="190" x2="144" y2="190" stroke="${accent}" stroke-width="2.5"/>`;
+      break;
+    case 'pot':
+      extra = `<path d="${d}" fill="${bodyFill}" stroke="${accent}" stroke-width="3"/>
+               <rect x="64" y="46" width="72" height="16" rx="2" fill="${accent}" opacity="0.85"/>
+               <path d="M60 70c-14 6-14 30 0 36" fill="none" stroke="${accent}" stroke-width="2.5"/>
+               <path d="M140 70c14 6 14 30 0 36" fill="none" stroke="${accent}" stroke-width="2.5"/>`;
+      motif = paintedMotif(uid, accent, 120);
+      break;
+    case 'bowl':
+      extra = `<path d="${d}" fill="${bodyFill}" stroke="${accent}" stroke-width="3"/>
+               <ellipse cx="100" cy="110" rx="60" ry="16" fill="none" stroke="${accent}" stroke-width="2.5"/>`;
+      motif = paintedMotif(uid, accent, 138);
+      break;
+    case 'frame':
+      extra = `<rect x="46" y="30" width="108" height="150" fill="${bodyFill}" stroke="${accent}" stroke-width="3"/>
+               <path d="M60 150l24-34 18 16 26-40 22 30" fill="none" stroke="${accent}" stroke-width="2.5"/>`;
+      break;
+    case 'drum':
+      extra = `<path d="M52 70h96v18H52z" fill="${bodyFill}" stroke="${accent}" stroke-width="2.5"/>
+               <path d="M58 88c0 34 10 62 42 62s42-28 42-62z" fill="${bodyFill}" stroke="${accent}" stroke-width="2.5"/>
+               <path d="M100 150v20M80 174h40" stroke="${accent}" stroke-width="2.5"/>`;
+      motif = paintedMotif(uid, accent, 116);
+      break;
+    case 'gourd':
+    case 'floorvase':
+    case 'pearvase':
+    case 'eggvase':
+    case 'jar':
+    case 'vase':
+    default:
+      extra = `<path d="${d}" fill="${bodyFill}" stroke="${accent}" stroke-width="3"/>
+               <rect x="63" y="${shape==='floorvase'?150:92}" width="74" height="10" fill="${accent}" opacity="0.85"/>`;
+      motif = paintedMotif(uid, accent, shape==='floorvase' ? 150 : 122);
+      break;
+  }
+
+  return `<svg viewBox="0 0 200 220" width="${size||100}" height="${size||100}">
+    <defs>
+      <linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${glazeTop}"/>
+        <stop offset="100%" stop-color="${glazeBot}"/>
+      </linearGradient>
+    </defs>
+    ${extra}
+    ${motif}
+  </svg>`;
+}
+function logoMark(){
+  return `<svg class="mark" viewBox="0 0 40 40"><path d="M20 5c-2 0-3.4 1.6-3 3.4.3 1.3 1.1 2 1.1 2-4.4 3-6.6 7.4-6 12-4 4.8-5.4 12-2.2 16.6 2 2.9 6 4 10.1 4s8.1-1.1 10.1-4c3.2-4.6 1.8-11.8-2.2-16.6.6-4.6-1.6-9-6-12 0 0 .8-.7 1.1-2 .4-1.8-1-3.4-3-3.4z" fill="none" stroke="#24406B" stroke-width="2"/><rect x="13" y="20" width="14" height="2.2" fill="#A9812E"/></svg>`;
+}
+
+/* ---------- Featured picks for landing page ---------- */
+const FEATURED_IDS = [
+  'binh_vangkim-20','binh_moc-1','dotho_vangkim-24','binh_vangkim-90',
+  'dotho_moc-64','binh_moc-42','chanke-1','dotho_vangkim-46'
+];
+
+/* ---------- Router ---------- */
+function parseHash(){
+  const raw = location.hash.replace(/^#/, '') || '/';
+  const [path, qs] = raw.split('?');
+  const params = new URLSearchParams(qs || '');
+  return { path: path || '/', params };
+}
+function navigate(hash){ location.hash = hash; }
+function go(hash){ navigate(hash); window.scrollTo({top:0, behavior:'instant'}); }
+
+window.addEventListener('hashchange', render);
+window.addEventListener('DOMContentLoaded', render);
+
+function render(){
+  const { path, params } = parseHash();
+  let html = '';
+  if (path === '/' ) html = pageHome();
+  else if (path === '/products') html = pageCatalog(params);
+  else if (path.startsWith('/product/')) html = pageDetail(decodeURIComponent(path.split('/product/')[1]));
+  else html = pageHome();
+
+  document.getElementById('app').innerHTML = headerHtml(path) + html + footerHtml();
+  window.scrollTo({top:0});
+  bindGlobalEvents();
+}
+
+/* ---------- Header / Footer ---------- */
+function headerHtml(path){
+  const isActive = (p) => path === p ? 'active' : '';
+  return `
+  <div class="fret blue"></div>
+  <header class="site">
+    <div class="nav-row">
+      <a href="#/" class="logo">
+        ${logoMark()}
+        <span class="word">Chu Đậu Ceramic<small>Gốm truyền thống · Hải Dương</small></span>
+      </a>
+      <nav class="main">
+        <a href="#/" class="navlink ${isActive('/')}">Trang chủ</a>
+        <div class="navgroup">
+          <a href="#/products?cat=binh" class="navlink">Bình gốm trang trí ▾</a>
+          <div class="dropdown">
+            <a href="#/products?cat=binh&sub=moc">Bình gốm mộc</a>
+            <a href="#/products?cat=binh&sub=vangkim">Bình gốm vàng kim</a>
+          </div>
+        </div>
+        <div class="navgroup">
+          <a href="#/products?cat=dotho" class="navlink">Đồ thờ cúng ▾</a>
+          <div class="dropdown">
+            <a href="#/products?cat=dotho&sub=moc">Đồ thờ truyền thống</a>
+            <a href="#/products?cat=dotho&sub=vangkim">Đồ thờ vàng kim</a>
+          </div>
+        </div>
+        <a href="#/products?cat=chanke" class="navlink">Chân kê</a>
+        <a href="#/products" class="navlink ${isActive('/products')}">Toàn bộ sản phẩm</a>
+      </nav>
+      <a href="#contact-footer" class="header-cta">Liên hệ đặt hàng</a>
+    </div>
+  </header>`;
+}
+
+function footerHtml(){
+  return `
+  <footer class="site" id="contact-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="flogo">Chu Đậu Ceramic</div>
+        <p>Gốm hoa lam truyền thống và dòng gốm vàng kim cao cấp, sản xuất tại làng nghề Chu Đậu — Nam Sách, Hải Phòng. Mỗi sản phẩm đều đi kèm hoá đơn tài chính.</p>
+      </div>
+      <div>
+        <h5>Danh mục</h5>
+        <a href="#/products?cat=binh&sub=moc">Bình gốm mộc</a>
+        <a href="#/products?cat=binh&sub=vangkim">Bình gốm vàng kim</a>
+        <a href="#/products?cat=dotho&sub=moc">Đồ thờ truyền thống</a>
+        <a href="#/products?cat=dotho&sub=vangkim">Đồ thờ vàng kim</a>
+        <a href="#/products?cat=chanke">Chân kê</a>
+      </div>
+      <div>
+        <h5>Công ty</h5>
+        <a href="#/">CÔNG TY TNHH CHU ĐẬU CERAMIC</a>
+        <a href="#/">Địa chỉ: Nam Sách - Hải Phòng</a>
+        <a href="#/products">Xem toàn bộ sản phẩm</a>
+      </div>
+      <div>
+        <h5>Liên hệ</h5>
+        <a href="tel:+840000000000">[Điền số điện thoại]</a>
+        <a href="mailto:lienhe@chudauceramic.vn">[Điền địa chỉ email]</a>
+        <a href="#/">[Điền địa chỉ showroom]</a>
+      </div>
+    </div>
+    <div class="fret gold" style="opacity:0.5"></div>
+    <div class="container footer-bottom">
+      <span>© 2026 Công ty TNHH Chu Đậu Ceramic. Đơn giá đã bao gồm hoá đơn tài chính.</span>
+      <span>Trang catalogue nội bộ — không có chức năng thanh toán trực tuyến.</span>
+    </div>
+  </footer>`;
+}
+
+/* ---------- Home page ---------- */
+function pageHome(){
+  const catCounts = {
+    binh_moc: PRODUCTS.filter(p=>p.cat==='binh'&&p.sub==='moc').length,
+    binh_vk: PRODUCTS.filter(p=>p.cat==='binh'&&p.sub==='vangkim').length,
+    dotho_moc: PRODUCTS.filter(p=>p.cat==='dotho'&&p.sub==='moc').length,
+    dotho_vk: PRODUCTS.filter(p=>p.cat==='dotho'&&p.sub==='vangkim').length,
+    chanke: PRODUCTS.filter(p=>p.cat==='chanke').length,
+  };
+  const featured = FEATURED_IDS.map(id => PRODUCTS.find(p=>p.id===id)).filter(Boolean);
+
+  return `
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Làng nghề Chu Đậu · Nam Sách, Hải Phòng</div>
+        <h1>Gốm hoa lam<br><em>di sản men lam</em><br>giữa đời sống hôm nay</h1>
+        <p class="lead">Hơn ${PRODUCTS.length}+ mẫu bình gốm, đồ thờ cúng và chân kê — kế thừa kỹ thuật vẽ tay men lam cổ truyền, có thêm dòng vàng kim dát cao cấp cho không gian trang trọng.</p>
+        <div class="hero-actions">
+          <a href="#/products" class="btn btn-primary">Xem toàn bộ catalogue →</a>
+          <a href="#/products?cat=binh&sub=vangkim" class="btn btn-outline">Dòng vàng kim</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>${catCounts.binh_moc+catCounts.binh_vk}</b><span>Mẫu bình gốm</span></div>
+          <div class="stat"><b>${catCounts.dotho_moc+catCounts.dotho_vk}</b><span>Vật phẩm thờ cúng</span></div>
+          <div class="stat"><b>${catCounts.chanke}</b><span>Cỡ chân kê</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="ring"></div><div class="ring r2"></div>
+        ${productIcon({name:'Phú quý H85 đắp nổi', sub:'moc', cat:'binh'}, 280)}
+        <div class="seal">CHU<br>ĐẬU</div>
+      </div>
+    </div>
+    <div class="fret gold"></div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Bộ sưu tập</h2>
+          <p>Bốn nhóm sản phẩm chính, mỗi nhóm chia theo hai chất men: gốm mộc truyền thống và vàng kim cao cấp.</p>
+        </div>
+        <a href="#/products" class="see-all">Xem tất cả sản phẩm →</a>
+      </div>
+      <div class="cat-grid">
+        <a href="#/products?cat=binh&sub=moc" class="cat-card">
+          <span class="num">01</span>
+          <div class="icon">${productIcon({name:'Phú quý H85', sub:'moc', cat:'binh'}, 64)}</div>
+          <h3>Bình gốm mộc</h3>
+          <p>${catCounts.binh_moc} mẫu bình hoa lam men lam cổ điển, hoạ tiết vẽ tay truyền thống.</p>
+          <span class="go">Khám phá →</span>
+        </a>
+        <a href="#/products?cat=binh&sub=vangkim" class="cat-card gold">
+          <span class="num">02</span>
+          <div class="icon">${productIcon({name:'Hoa lam H60', sub:'vangkim', cat:'binh'}, 64)}</div>
+          <h3>Bình gốm vàng kim</h3>
+          <p>${catCounts.binh_vk} mẫu bình dát vàng kim, dành cho không gian sang trọng, quà biếu cao cấp.</p>
+          <span class="go">Khám phá →</span>
+        </a>
+        <a href="#/products?cat=dotho&sub=moc" class="cat-card">
+          <span class="num">03</span>
+          <div class="icon">${productIcon({name:'Bát hương phi 22', sub:'moc', cat:'dotho'}, 64)}</div>
+          <h3>Đồ thờ truyền thống</h3>
+          <p>${catCounts.dotho_moc} vật phẩm: bát hương, chóe, mâm bồng, tượng thờ men lam.</p>
+          <span class="go">Khám phá →</span>
+        </a>
+        <a href="#/products?cat=chanke" class="cat-card">
+          <span class="num">04</span>
+          <div class="icon">${productIcon({name:'Chân kê S1', sub:'chanke', cat:'chanke'}, 64)}</div>
+          <h3>Chân kê</h3>
+          <p>${catCounts.chanke} cỡ đế kê, tra cứu nhanh theo mẫu bình hoặc chóe đang sử dụng.</p>
+          <span class="go">Khám phá →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="fret blue" style="opacity:0.4"></div></div>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Sản phẩm nổi bật</h2>
+          <p>Một vài mẫu tiêu biểu của xưởng, đại diện cho cả hai dòng men mộc và vàng kim.</p>
+        </div>
+        <a href="#/products" class="see-all">Xem toàn bộ →</a>
+      </div>
+      <div class="grid">
+        ${featured.map(cardHtml).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="container">
+      <div>
+        <div class="eyebrow">Câu chuyện làng nghề</div>
+        <h2>Men lam Chu Đậu — hồi sinh một dòng gốm cổ</h2>
+        <p>Chu Đậu là tên một làng gốm cổ thuộc Nam Sách, từng nổi tiếng từ thế kỷ 15–16 với dòng gốm hoa lam vẽ tay tinh xảo, được tìm thấy trong nhiều bộ sưu tập bảo tàng và các đợt khảo cổ tàu đắm cổ. Xưởng gốm hôm nay kế thừa kỹ thuật vẽ men lam dưới men ấy, kết hợp cùng dòng sản phẩm dát vàng kim để phù hợp với nhu cầu trang trí và biếu tặng hiện đại.</p>
+        <p>Toàn bộ sản phẩm trong catalogue — từ bình trang trí, đồ thờ cúng đến chân kê — đều được xếp theo kích thước và chất men, thuận tiện cho việc lựa chọn combo bình và đế kê phù hợp.</p>
+        <div class="quote">“Đơn giá đã bao gồm hoá đơn tài chính” — áp dụng cho toàn bộ bảng giá.</div>
+      </div>
+      <div class="story-figures">
+        <div class="fig"><b>${PRODUCTS.filter(p=>p.cat==='binh').length}</b><span>Mẫu bình gốm trang trí</span></div>
+        <div class="fig"><b>${PRODUCTS.filter(p=>p.cat==='dotho').length}</b><span>Vật phẩm đồ thờ</span></div>
+        <div class="fig"><b>${PRODUCTS.filter(p=>p.cat==='chanke').length}</b><span>Cỡ chân kê đi kèm</span></div>
+        <div class="fig"><b>2</b><span>Dòng men: Mộc &amp; Vàng kim</span></div>
+      </div>
+    </div>
+  </section>
+  `;
+}
+
+/* ---------- Card component ---------- */
+function cardHtml(p){
+  const goldClass = p.sub === 'vangkim' ? 'gold-line' : '';
+  const badgeClass = p.sub === 'vangkim' ? 'vangkim' : (p.sub === 'chanke' ? 'chanke' : 'moc');
+  const priceLabel = p.cat === 'chanke' ? `Từ ${fmtVND(p.tiers.hang_moc)}` : fmtVND(p.price);
+  return `
+  <a href="#/product/${p.id}" class="card ${goldClass}">
+    <div class="thumb">
+      <span class="badge ${badgeClass}">${SUBS[p.sub] || p.subLabel}</span>
+      ${productIcon(p, 100)}
+    </div>
+    <div class="info">
+      <span class="cat-tag">${p.catLabel}</span>
+      <h4>${p.name}</h4>
+      <span class="size">${p.size ? p.size + ' · ' : ''}${p.unit}</span>
+      <div class="price-row">
+        <span class="price">${priceLabel}</span>
+        <span class="arrow">→</span>
+      </div>
+    </div>
+  </a>`;
+}
+
+/* ---------- Catalog page ---------- */
+function pageCatalog(params){
+  const cat = params.get('cat') || 'all';
+  const sub = params.get('sub') || 'all';
+  const q = (params.get('q') || '').trim().toLowerCase();
+  const sort = params.get('sort') || 'default';
+
+  let list = PRODUCTS.slice();
+  if (cat !== 'all') list = list.filter(p => p.cat === cat);
+  if (sub !== 'all') list = list.filter(p => p.sub === sub);
+  if (q) list = list.filter(p => p.name.toLowerCase().includes(q));
+
+  if (sort === 'price_asc') list.sort((a,b)=> (a.price||0) - (b.price||0));
+  if (sort === 'price_desc') list.sort((a,b)=> (b.price||0) - (a.price||0));
+
+  const catTabs = [
+    {key:'all', label:'Tất cả'},
+    {key:'binh', label:'Bình gốm trang trí'},
+    {key:'dotho', label:'Đồ thờ cúng'},
+    {key:'chanke', label:'Chân kê'},
+  ];
+  const subTabs = cat === 'binh' || cat === 'dotho'
+    ? [{key:'all', label:'Tất cả chất men'},{key:'moc', label:'Gốm mộc'},{key:'vangkim', label:'Vàng kim'}]
+    : null;
+
+  const setParam = (k,v) => {
+    const p = new URLSearchParams(params.toString());
+    if (v === 'all' || !v) p.delete(k); else p.set(k, v);
+    return `#/products?${p.toString()}`;
+  };
+
+  return `
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="#/">Trang chủ</a><span class="sep">/</span><span class="current">Sản phẩm</span>
+    </div>
+    <div class="page-title-block">
+      <h1>${cat==='all' ? 'Toàn bộ sản phẩm' : CATS[cat].label}</h1>
+      <p>${cat==='all' ? 'Duyệt toàn bộ ' + PRODUCTS.length + ' sản phẩm gốm Chu Đậu — lọc theo nhóm, chất men hoặc tìm theo tên.' : CATS[cat].desc}</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-tabs">
+        ${catTabs.map(t => `<button class="${cat===t.key?'active':''}" onclick="go('/products?${(()=>{const p=new URLSearchParams(); if(t.key!=='all') p.set('cat',t.key); return p.toString();})()}')">${t.label}</button>`).join('')}
+      </div>
+      <div class="toolbar-right">
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="text" placeholder="Tìm tên sản phẩm…" value="${q}">
+        </div>
+        <select class="sort" id="sortSelect">
+          <option value="default" ${sort==='default'?'selected':''}>Sắp xếp: mặc định</option>
+          <option value="price_asc" ${sort==='price_asc'?'selected':''}>Giá: thấp → cao</option>
+          <option value="price_desc" ${sort==='price_desc'?'selected':''}>Giá: cao → thấp</option>
+        </select>
+      </div>
+    </div>
+
+    ${subTabs ? `<div class="subfilter">
+      ${subTabs.map(t => `<button class="${sub===t.key?'active':''}" onclick="go('${setParam('sub', t.key==='all'?'':t.key).slice(1)}')">${t.label}</button>`).join('')}
+    </div>` : ''}
+
+    <div class="result-count">${list.length} sản phẩm</div>
+
+    ${list.length ? `<div class="grid">${list.map(cardHtml).join('')}</div>` :
+      `<div class="empty-state"><h3>Không tìm thấy sản phẩm phù hợp</h3><p>Hãy thử một từ khoá khác hoặc bỏ bớt bộ lọc.</p></div>`}
+  </div>
+  `;
+}
+
+/* ---------- Detail page ---------- */
+function pageDetail(id){
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return `<div class="container" style="padding:80px 0"><div class="empty-state"><h3>Không tìm thấy sản phẩm</h3><a href="#/products" class="btn btn-outline" style="margin-top:16px">← Quay lại danh sách</a></div></div>`;
+
+  const badgeClass = p.sub === 'vangkim' ? 'vangkim' : (p.sub === 'chanke' ? 'chanke' : 'moc');
+  const goldClass = p.sub === 'vangkim' ? 'gold' : '';
+  const related = PRODUCTS.filter(x => x.cat===p.cat && x.sub===p.sub && x.id!==p.id).slice(0,4);
+
+  let priceBlock = '';
+  if (p.cat === 'chanke'){
+    priceBlock = `
+      <div class="detail-price">${fmtVND(p.tiers.hang_moc)} <small style="font-size:14px;color:var(--ink-soft);font-weight:400">— giá hàng mộc, từ</small></div>
+      <table class="tier-table">
+        <tr><th>Hàng mộc</th><th>Quay chỉ</th><th>Kẻ vàng</th><th>Hàng vàng</th></tr>
+        <tr>
+          <td>${fmtVND(p.tiers.hang_moc)}</td>
+          <td>${fmtVND(p.tiers.quay_chi)}</td>
+          <td>${fmtVND(p.tiers.ke_vang)}</td>
+          <td>${fmtVND(p.tiers.hang_vang)}</td>
+        </tr>
+      </table>
+      <div class="ghichu-box"><b>Phù hợp với: </b>${p.ghichu}</div>
+    `;
+  } else {
+    priceBlock = `<div class="detail-price ${goldClass}">${fmtVND(p.price)}</div>`;
+  }
+
+  return `
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="#/">Trang chủ</a><span class="sep">/</span>
+      <a href="#/products?cat=${p.cat}">${p.catLabel}</a><span class="sep">/</span>
+      <span class="current">${p.name}</span>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-image ${goldClass}">
+        <span class="badge ${badgeClass}">${SUBS[p.sub] || p.subLabel}</span>
+        ${productIcon(p, 260)}
+      </div>
+      <div class="detail-info">
+        <span class="cat-tag">${p.catLabel} · ${p.subLabel}</span>
+        <h1>${p.name}</h1>
+        <div class="sku">Mã sản phẩm: ${p.id.toUpperCase()}</div>
+        ${priceBlock}
+        <div class="detail-note">Đơn giá đã bao gồm hoá đơn tài chính.</div>
+        <table class="spec-table">
+          ${p.size ? `<tr><td>Kích thước</td><td>${p.size}</td></tr>` : ''}
+          <tr><td>Đơn vị tính</td><td>${p.unit}</td></tr>
+          <tr><td>Chất men</td><td>${p.subLabel}</td></tr>
+          <tr><td>Nhóm sản phẩm</td><td>${p.catLabel}</td></tr>
+        </table>
+        <div class="detail-actions">
+          <a href="#contact-footer" class="btn btn-primary">Liên hệ đặt hàng</a>
+          <a href="#/products?cat=${p.cat}&sub=${p.sub}" class="btn btn-outline">Xem sản phẩm cùng loại</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  ${related.length ? `
+  <div class="container">
+    <div class="divider-sm"></div>
+    <div class="related">
+      <h3>Sản phẩm liên quan</h3>
+      <div class="grid">${related.map(cardHtml).join('')}</div>
+    </div>
+  </div>` : '<div style="padding-bottom:60px"></div>'}
+  `;
+}
+
+/* ---------- Global event bindings (search / sort inside catalog) ---------- */
+function bindGlobalEvents(){
+  const searchInput = document.getElementById('searchInput');
+  const sortSelect = document.getElementById('sortSelect');
+  if (searchInput){
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter'){
+        const { params } = parseHash();
+        if (searchInput.value.trim()) params.set('q', searchInput.value.trim()); else params.delete('q');
+        go('/products?' + params.toString());
+      }
+    });
+  }
+  if (sortSelect){
+    sortSelect.addEventListener('change', () => {
+      const { params } = parseHash();
+      params.set('sort', sortSelect.value);
+      go('/products?' + params.toString());
+    });
+  }
+}
+
+render();
+</script>
+</body>
+</html>
